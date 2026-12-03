@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="V Dépannage : réparation de gros électroménager à domicile et petit électroménager en atelier à Saint-Maurice-l’Exil et dans les alentours.">
+  <meta name="description" content="V Dépannage répare le gros électroménager à domicile et prend en charge le petit électroménager en atelier à Saint-Maurice-l’Exil et dans un rayon d’environ 25 km.">
   <meta name="theme-color" content="#090909">
   <title>V Dépannage | Réparation électroménager à Saint-Maurice-l’Exil</title>
   <link rel="canonical" href="https://vdepannage.fr/">
@@ -19,29 +19,26 @@
   <script>try{if(sessionStorage.getItem('vd-welcome-seen')!=='1')document.documentElement.classList.add('welcome-active')}catch(e){document.documentElement.classList.add('welcome-active')}</script>
 </head>
 <body>
-  <!-- PAGE DE BIENVENUE : compacte, centrée et affichée une fois par session. -->
   <section class="welcome-screen" aria-label="Bienvenue sur le site V Dépannage">
     <div class="welcome-orbit orbit-one" aria-hidden="true"></div>
-    <div class="welcome-orbit orbit-two" aria-hidden="true"></div>
     <div class="welcome-card">
       <img class="welcome-logo" src="images/logo-vd.png" alt="Logo V Dépannage">
       <p class="welcome-overline"><span></span> Saint-Maurice-l’Exil & alentours</p>
       <h1>Bienvenue sur notre site</h1>
       <p class="welcome-name">V <span>DÉPANNAGE</span></p>
       <p class="welcome-summary">Réparation de gros électroménager à domicile et prise en charge du petit électroménager en atelier.</p>
-      <div class="welcome-points">
-        <span><b>01</b> Votre demande</span>
-        <span><b>02</b> Le diagnostic</span>
-        <span><b>03</b> Un devis séparé</span>
+      <div class="welcome-points" aria-label="Notre fonctionnement">
+        <span>Votre demande</span>
+        <span>Le diagnostic</span>
+        <span>Un devis séparé</span>
       </div>
       <p class="welcome-area"><span class="pin-dot"></span> Intervention dans un rayon d’environ <strong>25 km</strong> autour de Saint-Maurice-l’Exil</p>
       <button class="btn btn-large welcome-continue" type="button" data-enter-site>Continuer sur le site <span aria-hidden="true">→</span></button>
       <a class="welcome-phone" href="tel:+33784730525">Une question ? 07 84 73 05 25</a>
     </div>
-    <div class="welcome-bottom-mark" aria-hidden="true">V DÉPANNAGE · ISÈRE</div>
   </section>
 
-  <div class="announcement"><span class="announcement-dot"></span> Votre réparateur électroménager à Saint-Maurice-l’Exil et dans les alentours</div>
+  <div class="announcement"><span class="announcement-dot"></span> Votre réparateur électroménager à Saint-Maurice-l’Exil et alentours</div>
   <header class="site-header">
     <div class="header-inner">
       <a class="header-logo" href="index.html" aria-label="V Dépannage — accueil"><img src="images/logo-vd.png" alt="V Dépannage"></a>
@@ -54,7 +51,10 @@
         <a class="nav-link" href="engagement.html">Notre engagement</a>
         <a class="nav-link" href="contact.html">Contact</a>
       </nav>
-      <a class="header-call" href="tel:+33784730525"><span class="call-icon">☎</span><span>07 84 73 05 25</span></a>
+      <div class="header-actions">
+        <a class="header-client" href="espace-client.html">Espace client</a>
+        <a class="header-call" href="tel:+33784730525"><span class="call-icon">☎</span><span>07 84 73 05 25</span></a>
+      </div>
     </div>
   </header>
 
@@ -63,65 +63,64 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-content reveal">
         <p class="eyebrow"><span></span> Dépannage électroménager · Isère (38)</p>
-        <h2>Un appareil en panne ?<br><em>On commence par le diagnostic.</em></h2>
-        <p class="hero-lead">Gros électroménager à domicile · Petit électroménager en atelier. Vous connaissez le diagnostic, puis vous recevez un devis avant toute réparation.</p>
+        <h2>Un appareil en panne ?<br><em>On s’en occupe.</em></h2>
+        <p class="hero-lead">Gros électroménager réparé à domicile, petit électroménager pris en charge en atelier. Un diagnostic clair, puis un devis séparé avant toute réparation.</p>
         <div class="hero-actions">
-          <a class="btn" href="contact.html">Demander un diagnostic <span aria-hidden="true">→</span></a>
-          <a class="btn btn-outline" href="#fonctionnement">Comment ça marche ?</a>
+          <a class="btn" href="contact.html#demande">Demander un diagnostic <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#tarifs">Voir les tarifs</a>
         </div>
-        <div class="hero-tags"><span>Saint-Maurice-l’Exil</span><i></i><span>Environ 25 km alentour</span><i></i><span>Diagnostic puis devis</span></div>
+        <div class="hero-tags"><span>Saint-Maurice-l’Exil</span><i></i><span>Environ 25 km alentour</span><i></i><span>Devis avant réparation</span></div>
       </div>
-      <div class="hero-line" aria-hidden="true"></div>
     </section>
 
-    <section class="trust-row" aria-label="Les points essentiels">
-      <div class="trust-item"><span class="trust-mark">01</span><div><strong>Diagnostic clair</strong><small>La panne est recherchée et expliquée.</small></div></div>
-      <div class="trust-item"><span class="trust-mark">02</span><div><strong>Devis séparé</strong><small>Vous acceptez ou refusez librement.</small></div></div>
-      <div class="trust-item"><span class="trust-mark">03</span><div><strong>Proximité</strong><small>Saint-Maurice-l’Exil et alentours.</small></div></div>
+    <section class="trust-row" aria-label="Nos engagements">
+      <div class="trust-item"><strong>Diagnostic transparent</strong><small>La panne est recherchée et expliquée.</small></div>
+      <div class="trust-item"><strong>Devis séparé</strong><small>Aucune réparation sans votre accord.</small></div>
+      <div class="trust-item"><strong>Service de proximité</strong><small>Saint-Maurice-l’Exil et alentours.</small></div>
     </section>
 
     <section class="section pricing-section" id="tarifs">
       <div class="section-heading reveal">
-        <p class="eyebrow"><span></span> Nos tarifs</p>
-        <h2>Un diagnostic d’abord.<br><em>La réparation ensuite.</em></h2>
-        <p>Le tarif du diagnostic est indiqué avant l’envoi de votre demande. Après recherche de la panne, un devis distinct vous est présenté : aucune réparation sans votre accord.</p>
+        <p class="eyebrow"><span></span> Nos forfaits diagnostic</p>
+        <h2>Un tarif clair avant<br><em>toute réparation.</em></h2>
+        <p>Choisissez votre mode de prise en charge. Le prix du diagnostic est communiqué avant validation ; la réparation fait ensuite l’objet d’un devis séparé.</p>
       </div>
       <div class="pricing-grid">
         <article class="price-card reveal">
-          <div class="price-card-top"><span class="price-index">01</span><span class="price-label">À DOMICILE</span></div>
+          <p class="price-label">À DOMICILE</p>
           <div class="price-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="4"></rect><path d="M10 15h28"></path><circle cx="24" cy="29" r="9"></circle><path d="M17 8h.1M22 8h.1"></path></svg></div>
-          <h3>Gros électroménager</h3>
+          <h3>Forfait diagnostic à domicile</h3>
           <p class="price-desc">Lave-linge, lave-vaisselle, réfrigérateur, congélateur, four et appareils de cuisson.</p>
-          <div class="price-value"><strong>Tarif selon votre commune</strong><span>Déplacement et diagnostic à domicile</span></div>
-          <ul class="price-features"><li>Tarif calculé selon votre secteur</li><li>Recherche de l’origine de la panne</li><li>Devis de réparation distinct</li></ul>
+          <div class="price-value"><strong>Tarif calculé selon votre commune</strong><span>Le montant exact s’affiche avant l’envoi de votre demande.</span></div>
+          <ul class="price-features"><li>Déplacement à domicile</li><li>Recherche de l’origine de la panne</li><li>Devis de réparation distinct</li></ul>
           <a class="btn btn-full" href="contact.html#demande">Calculer mon tarif <span>→</span></a>
         </article>
         <article class="price-card price-card-featured reveal reveal-delay-1">
-          <div class="price-card-top"><span class="price-index">02</span><span class="price-label">EN ATELIER</span></div>
+          <p class="price-label">EN ATELIER</p>
           <div class="price-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17h32v24H8z"></path><path d="M14 17V9h20v8M17 25h14M17 31h9"></path><circle cx="35" cy="33" r="4"></circle></svg></div>
-          <h3>Petit électroménager</h3>
+          <h3>Forfait diagnostic en atelier</h3>
           <p class="price-desc">Cafetières, aspirateurs, robots ménagers et petits appareils du quotidien.</p>
-          <div class="price-value"><strong>Tarif annoncé à l’avance</strong><span>Prise en charge en atelier</span></div>
-          <ul class="price-features"><li>Dépôt de l’appareil à l’atelier</li><li>Recherche de l’origine de la panne</li><li>Devis de réparation distinct</li></ul>
+          <div class="price-value"><strong>Tarif communiqué à l’avance</strong><span>Vous connaissez le prix avant de déposer votre appareil.</span></div>
+          <ul class="price-features"><li>Dépôt de l’appareil en atelier</li><li>Recherche de l’origine de la panne</li><li>Devis de réparation distinct</li></ul>
           <a class="btn btn-full" href="contact.html#demande">Demander un diagnostic <span>→</span></a>
         </article>
       </div>
-      <p class="pricing-note">Les éventuelles pièces détachées et la réparation sont chiffrées dans le devis, après diagnostic.</p>
+      <p class="pricing-note">Le diagnostic et la réparation sont deux prestations distinctes. Les pièces et la main-d’œuvre de réparation sont chiffrées dans un devis séparé, que vous êtes libre d’accepter ou de refuser.</p>
     </section>
 
     <section class="section devices-section" id="appareils">
       <div class="section-heading reveal">
-        <p class="eyebrow"><span></span> Appareils pris en charge</p>
+        <p class="eyebrow"><span></span> Nos prestations</p>
         <h2>Un seul contact pour<br><em>vos appareils du quotidien.</em></h2>
-        <p>Gros électroménager à domicile, petit électroménager en atelier.</p>
+        <p>Une prise en charge adaptée à chaque appareil.</p>
       </div>
       <div class="device-grid">
-        <article class="device-card reveal"><span class="device-number">01</span><div class="device-icon"><svg viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="4"></rect><path d="M8 14h32"></path><circle cx="24" cy="29" r="10"></circle><path d="M15 8h.1M20 8h.1"></path></svg></div><h3>Lavage</h3><p>Lave-linge · Lave-vaisselle</p></article>
-        <article class="device-card reveal reveal-delay-1"><span class="device-number">02</span><div class="device-icon"><svg viewBox="0 0 48 48"><rect x="12" y="3" width="24" height="42" rx="3"></rect><path d="M12 22h24M19 11v5M19 29v7"></path></svg></div><h3>Froid</h3><p>Réfrigérateur · Congélateur</p></article>
-        <article class="device-card reveal reveal-delay-2"><span class="device-number">03</span><div class="device-icon"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="4"></rect><circle cx="15" cy="13" r="2"></circle><circle cx="24" cy="13" r="2"></circle><circle cx="33" cy="13" r="2"></circle><rect x="11" y="21" width="26" height="15" rx="2"></rect></svg></div><h3>Cuisson</h3><p>Four · Plaque · Cuisinière</p></article>
-        <article class="device-card reveal reveal-delay-3"><span class="device-number">04</span><div class="device-icon"><svg viewBox="0 0 48 48"><path d="M13 25V10a4 4 0 0 1 8 0v15M21 25V7a4 4 0 0 1 8 0v18M29 25V12a4 4 0 0 1 8 0v18c0 8-5 13-13 13h-2c-7 0-12-5-12-12V22a4 4 0 0 1 8 0v6"></path></svg></div><h3>Petit appareil</h3><p>Cafetière · Aspirateur · Robot ménager</p></article>
+        <article class="device-card reveal"><div class="device-icon"><svg viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="4"></rect><path d="M8 14h32"></path><circle cx="24" cy="29" r="10"></circle><path d="M15 8h.1M20 8h.1"></path></svg></div><h3>Lavage</h3><p>Lave-linge · Lave-vaisselle</p></article>
+        <article class="device-card reveal reveal-delay-1"><div class="device-icon"><svg viewBox="0 0 48 48"><rect x="12" y="3" width="24" height="42" rx="3"></rect><path d="M12 22h24M19 11v5M19 29v7"></path></svg></div><h3>Froid</h3><p>Réfrigérateur · Congélateur</p></article>
+        <article class="device-card reveal reveal-delay-2"><div class="device-icon"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="4"></rect><circle cx="15" cy="13" r="2"></circle><circle cx="24" cy="13" r="2"></circle><circle cx="33" cy="13" r="2"></circle><rect x="11" y="21" width="26" height="15" rx="2"></rect></svg></div><h3>Cuisson</h3><p>Four · Plaque · Cuisinière</p></article>
+        <article class="device-card reveal reveal-delay-3"><div class="device-icon"><svg viewBox="0 0 48 48"><path d="M13 25V10a4 4 0 0 1 8 0v15M21 25V7a4 4 0 0 1 8 0v18M29 25V12a4 4 0 0 1 8 0v18c0 8-5 13-13 13h-2c-7 0-12-5-12-12V22a4 4 0 0 1 8 0v6"></path></svg></div><h3>Petit appareil</h3><p>Cafetière · Aspirateur · Robot ménager</p></article>
       </div>
-      <div class="center-action"><a class="text-link" href="services.html">Voir le détail de nos services <span>→</span></a></div>
+      <div class="center-action"><a class="text-link" href="services.html">Découvrir tous nos services <span>→</span></a></div>
     </section>
 
     <section class="section process-section" id="fonctionnement">
@@ -130,12 +129,10 @@
         <h2>Comment ça <em>fonctionne ?</em></h2>
       </div>
       <div class="process-grid">
-        <article class="process-step reveal"><span class="process-number">01</span><h3>Votre demande</h3><p>Vous indiquez l’appareil, sa marque et les symptômes.</p></article>
-        <article class="process-step reveal reveal-delay-1"><span class="process-number">02</span><h3>Le diagnostic</h3><p>La panne est recherchée à domicile ou en atelier.</p></article>
-        <article class="process-step reveal reveal-delay-2"><span class="process-number">03</span><h3>Le devis</h3><p>Le coût de la réparation et des pièces est détaillé.</p></article>
-        <article class="process-step reveal reveal-delay-3"><span class="process-number">04</span><h3>Votre accord</h3><p>La réparation démarre uniquement après votre validation.</p></article>
+        <article class="process-step reveal"><h3>Votre demande</h3><p>Vous indiquez l’appareil, sa marque et les symptômes.</p></article>
+        <article class="process-step reveal reveal-delay-1"><h3>Le diagnostic</h3><p>La panne est recherchée à domicile ou en atelier.</p></article>
+        <article class="process-step reveal reveal-delay-2"><h3>Un devis séparé</h3><p>Le coût de la réparation et des pièces est détaillé. Vous décidez librement avant toute intervention.</p></article>
       </div>
-      <div class="center-action"><a class="btn" href="contact.html">Faire une demande <span>→</span></a></div>
     </section>
 
     <section class="section area-section" id="zone">
@@ -150,30 +147,32 @@
 
     <section class="section reviews-section" id="avis">
       <div class="section-heading reveal">
-        <p class="eyebrow"><span></span> Ils nous font confiance</p>
-        <h2>Les avis de nos <em>clients.</em></h2>
-        <p>Les retours de nos clients comptent. Retrouvez les avis déposés sur Google.</p>
+        <p class="eyebrow"><span></span> V Dépannage sur Google</p>
+        <h2>Les avis de nos clients<br><em>en toute transparence.</em></h2>
+        <p>La note et les commentaires les plus récents s’afficheront ici dès que le flux d’avis sera connecté.</p>
       </div>
-      <div class="reviews-panel reveal">
+      <div class="reviews-summary reveal">
         <div class="google-mark" aria-hidden="true">G</div>
-        <div class="reviews-copy"><strong>V Dépannage sur Google</strong><span>Consultez les avis et les retours des clients.</span></div>
+        <div class="reviews-score"><strong>5,0/5</strong><span>3 avis · note communiquée lors de la dernière mise à jour</span></div>
         <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=V%20D%C3%A9pannage%20Saint-Maurice-l%27Exil" target="_blank" rel="noopener">Voir les avis Google <span>↗</span></a>
       </div>
-      <!-- Module automatique d’avis : coller ici le code fourni par RepU après connexion à la fiche Google. -->
-      <div id="google-reviews-widget" class="google-reviews-widget-slot" aria-label="Module des avis Google"></div>
+      <div id="google-reviews-widget" class="google-reviews-widget-slot" aria-label="Avis Google V Dépannage">
+        <p class="reviews-widget-hint">Emplacement réservé aux avis Google actualisés automatiquement. Le widget doit être relié à votre fiche avant publication.</p>
+      </div>
+      <!-- Collez ici le code d’intégration du widget RepU relié à la fiche Google V Dépannage. -->
     </section>
 
     <section class="section faq-section" id="faq">
       <div class="section-heading reveal"><p class="eyebrow"><span></span> Questions fréquentes</p><h2>Besoin d’une <em>précision ?</em></h2></div>
       <div class="faq-list">
         <details class="faq-item"><summary>Le diagnostic m’engage-t-il à faire réparer mon appareil ?</summary><p>Non. Le diagnostic permet d’identifier la panne. Un devis distinct vous est ensuite présenté et vous restez libre de l’accepter ou de le refuser.</p></details>
-        <details class="faq-item"><summary>Les pièces sont-elles comprises dans le diagnostic ?</summary><p>Non. Les éventuelles pièces détachées sont chiffrées dans le devis de réparation, après le diagnostic.</p></details>
+        <details class="faq-item"><summary>Les pièces sont-elles comprises dans le diagnostic ?</summary><p>Non. Les éventuelles pièces détachées et la main-d’œuvre de réparation sont chiffrées dans le devis, après le diagnostic.</p></details>
         <details class="faq-item"><summary>Quels appareils prenez-vous en charge ?</summary><p>Le gros électroménager est pris en charge à domicile. Le petit électroménager peut être déposé à l’atelier. Les appareils concernés sont détaillés dans la page Nos services.</p></details>
         <details class="faq-item"><summary>Dans quelles communes intervenez-vous ?</summary><p>V Dépannage intervient dans un rayon d’environ 25 km autour de Saint-Maurice-l’Exil. Vous pouvez indiquer votre commune dans le formulaire pour connaître le tarif de diagnostic à domicile.</p></details>
       </div>
     </section>
 
-    <section class="final-cta"><p class="eyebrow"><span></span> Une panne ?</p><h2>Parlons de votre <em>appareil.</em></h2><p>Décrivez votre problème et demandez votre diagnostic.</p><a class="btn btn-large" href="contact.html">Contacter V Dépannage <span>→</span></a></section>
+    <section class="final-cta"><p class="eyebrow"><span></span> Une panne ?</p><h2>Commençons par <em>un diagnostic.</em></h2><p>Décrivez votre problème. Vous recevrez un devis avant toute réparation.</p><a class="btn btn-large" href="contact.html">Contacter V Dépannage <span>→</span></a></section>
   </main>
 
   <footer class="site-footer">
@@ -181,15 +180,15 @@
       <a class="footer-logo" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"></a>
       <p>Réparation de gros électroménager à domicile et petit électroménager en atelier.</p>
       <p class="footer-location">Saint-Maurice-l’Exil (38550) · Environ 25 km alentour</p>
-      <div class="footer-links"><a href="index.html">Accueil</a><a href="services.html">Nos services</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a></div>
+      <div class="footer-links"><a href="index.html">Accueil</a><a href="services.html">Nos services</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a><a href="espace-client.html">Espace client</a></div>
       <div class="footer-contact"><a href="tel:+33784730525">07 84 73 05 25</a><a href="mailto:v.depannage@protonmail.com">v.depannage@protonmail.com</a></div>
-      <small>© <span id="current-year" data-current-year></span> V Dépannage — Tous droits réservés.</small>
+      <small>© <span data-current-year></span> V Dépannage — Tous droits réservés.</small>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
   <script src="js/site-refresh.js"></script>
-  <!-- Ajoutez le script RepU ici lorsque le widget d’avis Google sera créé. -->
+  <!-- Widget d’avis Google : collez le script fourni par RepU ici après connexion à votre fiche. -->
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
     var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

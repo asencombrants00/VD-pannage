@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /espace-client.html
+Disallow: /client-dashboard.html
 Sitemap: https://vdepannage.fr/sitemap.xml
