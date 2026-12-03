@@ -665,3 +665,173 @@ body{background:#090909;color:#fff}
   .service-feature-alt,
   .reviews-summary { transition: none !important; }
 }
+
+/* V8 — correction ferme des surfaces trop claires : gris moyen, jamais blanc pur */
+:root {
+  --vd-surface: #303030;
+  --vd-surface-raised: #393939;
+  --vd-surface-deep: #242424;
+  --vd-text-on-surface: #f4f4f4;
+  --vd-muted-on-surface: #d0d0d0;
+}
+
+/* Accueil / bandeaux / bienvenue */
+.welcome-card,
+.trust-row,
+.device-card,
+.area-panel,
+.reviews-widget-hint,
+.price-card,
+.price-card-featured,
+.process-section,
+.process-grid,
+.process-step,
+.reviews-section,
+.service-feature,
+.service-feature-alt,
+.service-process,
+.mini-steps,
+.mini-steps > div,
+.engagement-values article,
+.eco-explainer,
+.contact-aside,
+.price-box,
+.client-panel,
+.client-status,
+.google-mark,
+.area-tags span,
+.welcome-points span {
+  background: var(--vd-surface) !important;
+  color: var(--vd-text-on-surface) !important;
+}
+
+/* Surfaces internes légèrement plus claires pour distinguer les zones */
+.process-grid,
+.mini-steps,
+.welcome-points span,
+.client-status,
+.price-box,
+.google-mark,
+.area-tags span {
+  background: var(--vd-surface-raised) !important;
+}
+
+/* Cartes et panneaux : textes lisibles sur fond gris */
+.welcome-card *,
+.trust-row *,
+.device-card *,
+.area-panel *,
+.reviews-widget-hint *,
+.price-card *,
+.process-section *,
+.process-grid *,
+.process-step *,
+.reviews-section *,
+.service-feature *,
+.service-feature-alt *,
+.service-process *,
+.mini-steps *,
+.engagement-values article *,
+.eco-explainer *,
+.contact-aside *,
+.price-box *,
+.client-panel *,
+.client-status *,
+.google-mark *,
+.area-tags span * {
+  color: var(--vd-text-on-surface);
+}
+
+/* Titres orange et prix conservent leur hiérarchie */
+.welcome-card h1,
+.welcome-name span,
+.section-heading h2 em,
+.price-value strong,
+.rate-row strong,
+.process-step h3,
+.mini-steps strong,
+.service-feature h2,
+.eco-explainer h3,
+.client-panel h1 em,
+.reviews-score strong,
+.area-panel h2 em {
+  color: var(--orange) !important;
+}
+
+/* Les zones de formulaire suivent aussi le thème gris, sans champs blancs */
+.client-login-form .form-field input,
+.contact-card input,
+.contact-card select,
+.contact-card textarea,
+.contact-card .form-field input,
+.contact-card .form-field select,
+.contact-card .form-field textarea {
+  background: #262626 !important;
+  color: #f4f4f4 !important;
+  border-color: rgba(255,255,255,.22) !important;
+}
+.client-login-form .form-field label,
+.contact-card .form-field label {
+  color: #f4f4f4 !important;
+}
+.client-login-form .form-field input::placeholder,
+.contact-card input::placeholder,
+.contact-card textarea::placeholder {
+  color: #bdbdbd !important;
+}
+.client-status.is-warning {
+  background: #3b2b22 !important;
+  color: #ffe4d2 !important;
+}
+
+/* Les bandeaux de section gardent le fond anthracite plutôt qu'un aplat blanc */
+.pricing-section,
+.devices-section,
+.process-section,
+.area-section,
+.reviews-section,
+.faq-section,
+.service-main,
+.engagement-section,
+.contact-section {
+  background-color: #202020 !important;
+  color: #f4f4f4 !important;
+}
+.pricing-section .section-heading h2,
+.pricing-section .section-heading > p:last-child,
+.process-section .section-heading h2,
+.process-section .section-heading > p:last-child,
+.reviews-section .section-heading h2,
+.reviews-section .section-heading > p:last-child,
+.service-main .page-title h1,
+.service-main .page-title > p:last-child {
+  color: #f4f4f4 !important;
+}
+
+/* Bords orange discrets pour conserver l'identité V Dépannage */
+.welcome-card,
+.price-card,
+.process-grid,
+.process-step,
+.device-card,
+.area-panel,
+.reviews-summary,
+.service-feature,
+.service-feature-alt,
+.service-process,
+.mini-steps,
+.eco-explainer,
+.contact-aside,
+.client-panel {
+  border-color: rgba(255,105,0,.62) !important;
+}
+
+/* Aucun filtre blanc résiduel sur les tableaux et éléments enfants */
+.price-card .rate-list,
+.price-card .rate-row,
+.repair-labor-panel,
+.repair-labor-rates,
+.repair-labor-rates > div {
+  background-color: #303030 !important;
+  color: #f4f4f4 !important;
+}

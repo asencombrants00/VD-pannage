@@ -1,14 +1,15 @@
-V DÉPANNAGE — AJUSTEMENTS CIBLÉS
+V DÉPANNAGE — CORRECTION V8 DES SURFACES TROP BLANCHES
 
-FICHIERS À REMPLACER DANS LE DÉPÔT GITHUB
-- index.html (à la racine)
-- css/styles.css (dans le dossier css)
+Cette archive contient uniquement :
+- index.html
+- css/styles.css
 
-MODIFICATIONS EFFECTUÉES
-- Remplacement des tranches kilométriques affichées par « À partir de 50 € » avec une précision indiquant que le tarif dépend de la commune.
-- Remplacement des surfaces de cartes blanches par un gris très léger, y compris la carte de bienvenue et les cases de fonctionnement.
-- Ajout de lueurs lentes et de transitions discrètes sur quelques éléments.
-- Respect de la préférence « réduire les animations » du navigateur.
+À installer à la racine du dépôt GitHub en remplaçant index.html et css/styles.css.
 
-TOUT LE RESTE EST CONSERVÉ
-Ne remplace pas les autres fichiers et ne supprime aucun dossier existant. En particulier, conserve js/script.js, js/site-refresh.js, tes images, tes favicons, CNAME, le fichier de vérification Google, sitemap.xml et les fichiers de l'espace client.
+La correction conserve le contenu et la structure de la version précédente.
+Elle remplace les cartes et panneaux trop blancs par des gris anthracite moyens,
+avec textes clairs et accents orange. Les champs de formulaire ciblés sont aussi
+passés en gris foncé pour éviter les aplats blancs.
+
+Ne remplacez pas les dossiers images/, favicon/, js/, le fichier CNAME,
+le sitemap.xml ni le fichier de validation Google.
