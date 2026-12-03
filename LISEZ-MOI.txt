@@ -1,0 +1,44 @@
+V DÉPANNAGE — FICHIERS DE CONNEXION SUPABASE
+============================================
+
+1) À COPIER DANS LE DÉPÔT GITHUB (à la racine du dépôt, en conservant les dossiers)
+
+- js/client-config.js
+- supabase/admin-setup.sql
+- supabase/config.toml
+- supabase/functions/admin-otp/index.ts
+
+Si les fichiers supabase/admin-setup.sql, supabase/config.toml et
+supabase/functions/admin-otp/index.ts existent déjà avec le contenu du pack
+administrateur V1, ne les dupliquez pas : conservez-les. Le fichier essentiel
+à ajouter/corriger maintenant est js/client-config.js.
+
+Le fichier client-config.example.js à la racine n'est qu'un modèle non utilisé.
+Ne le renommez pas en client-config.js à la racine. Les pages chargent bien
+js/client-config.js.
+
+2) À EXÉCUTER DANS SUPABASE (et NON dans GitHub)
+
+- Ouvrir Supabase > SQL Editor > New query.
+- Ouvrir le fichier supabase/admin-setup.sql depuis ce pack.
+- Copier tout son contenu dans SQL Editor et cliquer Run une seule fois.
+
+3) CE QUI DOIT RESTER SECRET — NE JAMAIS METTRE DANS GITHUB
+
+- La clé secrète Supabase / service_role.
+- RESEND_API_KEY.
+- OTP_PEPPER.
+- Le mot de passe administrateur.
+
+La clé sb_publishable_ présente dans js/client-config.js est une clé publique
+prévue pour être utilisée dans le navigateur. Les tables doivent rester
+protégées par les règles RLS fournies dans le SQL.
+
+4) IMPORTANT : L'ADMINISTRATION N'EST PAS ENCORE OPÉRATIONNELLE À CE STADE.
+
+Il faut encore créer/inviter l'utilisateur administrateur dans Supabase Auth,
+configurer les secrets de l'Edge Function admin-otp et déployer cette fonction.
+Le guide complet du pack administrateur V1 contient ces étapes.
+
+Adresse administrateur prévue : vicenzo.mtln@gmail.com
+Project URL : https://zrncmlhizrdmrtmfopqf.supabase.co
