@@ -835,3 +835,124 @@ body{background:#090909;color:#fff}
   background-color: #303030 !important;
   color: #f4f4f4 !important;
 }
+
+/* V9 — contraste des textes sur les surfaces grises : priorité au blanc */
+.welcome-card,
+.welcome-card .welcome-summary,
+.welcome-card .welcome-area,
+.welcome-card .welcome-phone,
+.welcome-points span,
+.trust-row,
+.trust-item strong,
+.trust-item small,
+.device-card,
+.device-card h3,
+.device-card p,
+.area-panel,
+.area-panel p,
+.area-tags span,
+.price-card,
+.price-card h3,
+.price-card .price-desc,
+.price-card .rate-row span,
+.price-card .rate-row strong,
+.process-section,
+.process-section .section-heading h2,
+.process-section .section-heading > p:last-child,
+.process-step h3,
+.process-step p,
+.reviews-section,
+.reviews-section .section-heading h2,
+.reviews-section .section-heading > p:last-child,
+.reviews-score span,
+.service-feature,
+.service-feature h2,
+.service-feature p,
+.service-feature-alt,
+.service-feature-alt h2,
+.service-feature-alt p,
+.service-process,
+.service-process h2,
+.mini-steps strong,
+.mini-steps span,
+.engagement-values article,
+.engagement-values article h3,
+.engagement-values article p,
+.eco-explainer,
+.eco-explainer h3,
+.eco-explainer p,
+.contact-aside,
+.contact-aside h2,
+.contact-aside p,
+.price-box,
+.price-box strong,
+.price-box span,
+.client-panel,
+.client-intro,
+.client-help,
+.client-status {
+  color: #f5f5f5 !important;
+}
+
+/* Accents orange conservés sur les fonds gris */
+.welcome-card h1,
+.welcome-name span,
+.price-value strong,
+.reviews-score strong,
+.area-panel h2 em,
+.process-step h3,
+.mini-steps strong,
+.eco-explainer h3,
+.client-panel h1 em {
+  color: var(--orange-light, #ff8733) !important;
+}
+
+/* Éléments orange : conserver un texte sombre pour un contraste correct */
+.price-label,
+.btn,
+.btn span,
+.primary-button,
+.primary-button span {
+  color: #090909 !important;
+}
+
+/* Les avis et leurs liens restent lisibles sur la carte sombre */
+.reviews-summary,
+.reviews-summary * {
+  color: #f5f5f5 !important;
+}
+.reviews-summary .reviews-score strong {
+  color: #ff8733 !important;
+}
+.reviews-summary .btn,
+.reviews-summary .btn span {
+  color: #f5f5f5 !important;
+}
+
+/* Les formulaires sur surfaces anthracite gardent un contraste net */
+.contact-aside strong,
+.contact-aside a,
+.client-panel a,
+.client-panel button:not(.btn) {
+  color: #ff8733 !important;
+}
+
+
+/* V9.1 — champs et libellés de l’espace client sur fond anthracite */
+.client-panel .client-login-form .form-field label,
+.client-panel .client-login-form .form-field input,
+.client-panel .client-login-form .form-field input::placeholder,
+.client-panel .client-login-form .client-forgot,
+.client-panel .client-login-form .client-switch,
+.client-panel .client-login-form .client-help {
+  color: #f5f5f5 !important;
+}
+.client-panel .client-login-form .form-field input {
+  background: #262626 !important;
+  border-color: rgba(255,255,255,.26) !important;
+}
+.client-panel .client-login-form .client-switch button,
+.client-panel .client-login-form .client-help a,
+.client-panel .client-login-form .client-forgot {
+  color: #ff8733 !important;
+}
