@@ -1,0 +1,14 @@
+V DÉPANNAGE — AJUSTEMENTS CIBLÉS
+
+FICHIERS À REMPLACER DANS LE DÉPÔT GITHUB
+- index.html (à la racine)
+- css/styles.css (dans le dossier css)
+
+MODIFICATIONS EFFECTUÉES
+- Remplacement des tranches kilométriques affichées par « À partir de 50 € » avec une précision indiquant que le tarif dépend de la commune.
+- Remplacement des surfaces de cartes blanches par un gris très léger, y compris la carte de bienvenue et les cases de fonctionnement.
+- Ajout de lueurs lentes et de transitions discrètes sur quelques éléments.
+- Respect de la préférence « réduire les animations » du navigateur.
+
+TOUT LE RESTE EST CONSERVÉ
+Ne remplace pas les autres fichiers et ne supprime aucun dossier existant. En particulier, conserve js/script.js, js/site-refresh.js, tes images, tes favicons, CNAME, le fichier de vérification Google, sitemap.xml et les fichiers de l'espace client.
