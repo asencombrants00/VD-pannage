@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#090909">
+  <title>Administration | V Dépannage</title>
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-tools.css">
+</head>
+<body class="vd-admin-page">
+  <header class="vd-admin-topbar">
+    <a class="vd-admin-brand" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"><span>Administration</span></a>
+    <a class="vd-admin-back" href="espace-client.html">Retour à l’espace client</a>
+  </header>
+
+  <main class="vd-admin-shell">
+    <section class="vd-admin-auth" id="admin-auth-panel">
+      <p class="vd-admin-kicker">Accès privé · V Dépannage</p>
+      <h1>Connexion <em>administrateur</em></h1>
+      <p class="vd-admin-lead">Cette page est réservée au responsable de V Dépannage.</p>
+      <div class="vd-admin-notice" id="admin-status" role="status" aria-live="polite">Connexion sécurisée en deux étapes : mot de passe puis code envoyé par e-mail.</div>
+
+      <form id="admin-login-form" class="vd-admin-form">
+        <label for="admin-email">Adresse e-mail</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="Votre adresse e-mail" required>
+        <label for="admin-password">Mot de passe</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+        <button class="vd-admin-primary" type="submit">Continuer <span aria-hidden="true">→</span></button>
+      </form>
+
+      <form id="admin-code-form" class="vd-admin-form" hidden>
+        <label for="admin-code">Code de sécurité reçu par e-mail</label>
+        <input id="admin-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Code à 6 chiffres" required>
+        <button class="vd-admin-primary" type="submit">Vérifier le code <span aria-hidden="true">→</span></button>
+        <button class="vd-admin-link-button" id="admin-resend-code" type="button">Renvoyer un code</button>
+      </form>
+      <p class="vd-admin-footnote">La page n’est pas protégée par son adresse seule : l’accès est contrôlé côté serveur et réservé à une adresse autorisée.</p>
+    </section>
+
+    <section id="admin-dashboard" class="vd-admin-dashboard" hidden>
+      <div class="vd-admin-dashboard-head">
+        <div>
+          <p class="vd-admin-kicker">Espace privé</p>
+          <h1>Gérer <em>mon site</em></h1>
+          <p class="vd-admin-lead">Modifiez les textes, les animations et les photos de votre galerie, puis publiez.</p>
+        </div>
+        <button class="vd-admin-secondary" id="admin-signout" type="button">Déconnexion</button>
+      </div>
+      <div class="vd-admin-notice" id="admin-dashboard-status" role="status" aria-live="polite">Chargement du contenu du site…</div>
+
+      <form id="admin-content-form" class="vd-admin-card">
+        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Contenu</p><h2>Textes du site</h2></div></div>
+        <div class="vd-admin-fields">
+          <div class="vd-admin-field"><label for="cms-welcome">Texte de bienvenue</label><textarea id="cms-welcome" data-content-field="home.welcomeSummary" rows="2"></textarea></div>
+          <div class="vd-admin-field"><label for="cms-eyebrow">Petite accroche de l’accueil</label><input id="cms-eyebrow" data-content-field="home.heroEyebrow" type="text"></div>
+          <div class="vd-admin-field"><label for="cms-title">Titre de l’accueil</label><input id="cms-title" data-content-field="home.heroTitle" type="text"></div>
+          <div class="vd-admin-field"><label for="cms-emphasis">Seconde ligne du titre</label><input id="cms-emphasis" data-content-field="home.heroEmphasis" type="text"></div>
+          <div class="vd-admin-field vd-admin-field-wide"><label for="cms-lead">Description de l’accueil</label><textarea id="cms-lead" data-content-field="home.heroLead" rows="3"></textarea></div>
+          <div class="vd-admin-field"><label for="cms-button">Texte du bouton principal</label><input id="cms-button" data-content-field="home.heroButton" type="text"></div>
+          <div class="vd-admin-field vd-admin-field-wide"><label for="cms-pricing-intro">Introduction des tarifs</label><textarea id="cms-pricing-intro" data-content-field="home.pricingIntro" rows="2"></textarea></div>
+          <div class="vd-admin-field vd-admin-field-wide"><label for="cms-services-intro">Introduction de la page Nos services</label><textarea id="cms-services-intro" data-content-field="services.intro" rows="2"></textarea></div>
+          <div class="vd-admin-field"><label for="cms-home-service-title">Titre gros électroménager</label><input id="cms-home-service-title" data-content-field="services.homeTitle" type="text"></div>
+          <div class="vd-admin-field"><label for="cms-home-service-text">Description gros électroménager</label><textarea id="cms-home-service-text" data-content-field="services.homeDescription" rows="3"></textarea></div>
+          <div class="vd-admin-field"><label for="cms-workshop-title">Titre petit électroménager</label><input id="cms-workshop-title" data-content-field="services.workshopTitle" type="text"></div>
+          <div class="vd-admin-field"><label for="cms-workshop-text">Description petit électroménager</label><textarea id="cms-workshop-text" data-content-field="services.workshopDescription" rows="3"></textarea></div>
+          <div class="vd-admin-field"><label for="cms-engagement-prefix">Première ligne du titre de l’engagement</label><input id="cms-engagement-prefix" data-content-field="engagement.titlePrefix" type="text"></div>
+          <div class="vd-admin-field"><label for="cms-engagement-emphasis">Seconde ligne du titre de l’engagement</label><input id="cms-engagement-emphasis" data-content-field="engagement.titleEmphasis" type="text"></div>
+          <div class="vd-admin-field"><label for="cms-engagement-intro">Introduction de l’engagement</label><textarea id="cms-engagement-intro" data-content-field="engagement.intro" rows="3"></textarea></div>
+          <div class="vd-admin-field vd-admin-field-wide"><label for="cms-engagement-text">Texte principal de l’engagement</label><textarea id="cms-engagement-text" data-content-field="engagement.mainText" rows="3"></textarea></div>
+        </div>
+        <div class="vd-admin-actions"><button class="vd-admin-primary" type="submit">Enregistrer les textes</button></div>
+      </form>
+
+      <section class="vd-admin-card">
+        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Apparence</p><h2>Animations et sections</h2></div></div>
+        <div class="vd-admin-fields">
+          <div class="vd-admin-field"><label for="admin-motion">Animations du site</label><select id="admin-motion"><option value="none">Désactivées</option><option value="soft">Discrètes</option><option value="glow">Discrètes avec lueurs orange</option></select></div>
+          <label class="vd-admin-toggle"><input id="admin-gallery-enabled" type="checkbox"><span class="vd-admin-toggle-ui"></span><span><strong>Afficher la galerie sur l’accueil</strong><small>La galerie s’affiche dès qu’elle contient au moins une photo publiée.</small></span></label>
+        </div>
+        <div class="vd-admin-actions"><button class="vd-admin-primary" id="admin-save-settings" type="button">Enregistrer l’apparence</button></div>
+      </section>
+
+      <section class="vd-admin-card">
+        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Photos</p><h2>Galerie de réalisations</h2><p class="vd-admin-card-intro">Ajoutez des photos de réparations ou d’appareils. Elles apparaîtront dans la galerie de l’accueil si celle-ci est activée.</p></div></div>
+        <form id="admin-gallery-form" class="vd-admin-fields vd-admin-gallery-form">
+          <div class="vd-admin-field"><label for="gallery-file">Photo</label><input id="gallery-file" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG ou WEBP · 8 Mo maximum.</small></div>
+          <div class="vd-admin-field"><label for="gallery-caption">Légende (facultative)</label><input id="gallery-caption" type="text" maxlength="120" placeholder="Ex. Remplacement d’une pompe de vidange"></div>
+          <div class="vd-admin-field vd-admin-field-wide"><label for="gallery-alt">Description de la photo (accessibilité)</label><input id="gallery-alt" type="text" maxlength="180" placeholder="Décrivez simplement ce qui apparaît sur la photo" required></div>
+          <div class="vd-admin-actions vd-admin-field-wide"><button class="vd-admin-primary" type="submit">Ajouter à la galerie</button></div>
+        </form>
+        <div id="admin-gallery-list" class="vd-admin-gallery-list"></div>
+      </section>
+      <p class="vd-admin-footnote">Les changements de textes et d’apparence sont enregistrés dans la base sécurisée. Les nouvelles photos sont stockées dans l’espace de fichiers du projet. Les modifications apparaissent sur le site après actualisation.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/client-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

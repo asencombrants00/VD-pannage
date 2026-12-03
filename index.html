@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>try{if(sessionStorage.getItem('vd-welcome-seen')!=='1')document.documentElement.classList.add('welcome-active')}catch(e){document.documentElement.classList.add('welcome-active')}</script>
+<link rel="stylesheet" href="css/site-cms.css">
 </head>
 <body>
   <section class="welcome-screen" aria-label="Bienvenue sur le site V Dépannage">
@@ -26,7 +27,7 @@
       <p class="welcome-overline"><span></span> Saint-Maurice-l’Exil & alentours</p>
       <h1>Bienvenue sur notre site</h1>
       <p class="welcome-name">V <span>DÉPANNAGE</span></p>
-      <p class="welcome-summary">Réparation de gros électroménager à domicile et prise en charge du petit électroménager en atelier.</p>
+      <p class="welcome-summary" data-cms="home.welcomeSummary">Réparation de gros électroménager à domicile et prise en charge du petit électroménager en atelier.</p>
       <div class="welcome-points" aria-label="Notre fonctionnement">
         <span>Votre demande</span>
         <span>Le diagnostic</span>
@@ -62,11 +63,11 @@
     <section class="hero-section" id="accueil">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-content reveal">
-        <p class="eyebrow"><span></span> Dépannage électroménager · Isère (38)</p>
-        <h2>Un appareil en panne ?<br><em>On s’en occupe.</em></h2>
-        <p class="hero-lead">Gros électroménager réparé à domicile, petit électroménager pris en charge en atelier. Un diagnostic clair, puis un devis séparé avant toute réparation.</p>
+        <p class="eyebrow"><span></span> <b data-cms="home.heroEyebrow">Dépannage électroménager · Isère (38)</b></p>
+        <h2><span data-cms="home.heroTitle">Un appareil en panne ?</span><br><em data-cms="home.heroEmphasis">On s’en occupe.</em></h2>
+        <p class="hero-lead" data-cms="home.heroLead">Gros électroménager réparé à domicile, petit électroménager pris en charge en atelier. Un diagnostic clair, puis un devis séparé avant toute réparation.</p>
         <div class="hero-actions">
-          <a class="btn" href="contact.html#demande">Demander un diagnostic <span aria-hidden="true">→</span></a>
+          <a class="btn" href="contact.html#demande"><span data-cms="home.heroButton">Demander un diagnostic</span> <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#tarifs">Voir les tarifs</a>
         </div>
         <div class="hero-tags"><span>Saint-Maurice-l’Exil</span><i></i><span>Environ 25 km alentour</span><i></i><span>Devis avant réparation</span></div>
@@ -83,7 +84,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow"><span></span> Nos tarifs</p>
         <h2>Des prix clairs,<br><em>avant de commencer.</em></h2>
-        <p>Le diagnostic est une prestation distincte. Après avoir identifié la panne, nous vous remettons un devis de réparation gratuit, sans obligation d’accepter.</p>
+        <p data-cms="home.pricingIntro">Le diagnostic est une prestation distincte. Après avoir identifié la panne, nous vous remettons un devis de réparation gratuit, sans obligation d’accepter.</p>
       </div>
 
       <div class="pricing-grid pricing-grid-v6">
@@ -174,6 +175,16 @@
       </div>
     </section>
 
+
+    <section class="section vd-gallery-section" id="galerie" hidden aria-label="Galerie de réparations">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span></span> En images</p>
+        <h2>Quelques réalisations <em>V Dépannage.</em></h2>
+        <p>Un aperçu de nos interventions et de nos réparations.</p>
+      </div>
+      <div class="vd-gallery-grid" id="vd-gallery-grid"></div>
+    </section>
+
     <section class="final-cta"><p class="eyebrow"><span></span> Une panne ?</p><h2>Commençons par <em>un diagnostic.</em></h2><p>Décrivez votre problème. Vous recevrez un devis avant toute réparation.</p><a class="btn btn-large" href="contact.html">Contacter V Dépannage <span>→</span></a></section>
   </main>
 
@@ -197,5 +208,8 @@
     (function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b095b8613efb03cb1ad6017/1k8e8r1n7';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
   </script>
   <!--End of Tawk.to Script-->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/client-config.js"></script>
+<script src="js/site-cms.js"></script>
 </body>
 </html>
