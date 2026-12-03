@@ -956,3 +956,48 @@ body{background:#090909;color:#fff}
 .client-panel .client-login-form .client-forgot {
   color: #ff8733 !important;
 }
+
+
+/* V10 — contraste des boutons outline et des listes de prestations */
+.btn.btn-outline,
+.btn.btn-outline:visited,
+.area-panel .btn.btn-outline,
+.reviews-summary .btn.btn-outline {
+  color: #ffffff !important;
+  background: transparent !important;
+  border-color: #ff6900 !important;
+}
+
+.btn.btn-outline span,
+.area-panel .btn.btn-outline span,
+.reviews-summary .btn.btn-outline span {
+  color: #ffffff !important;
+}
+
+.btn.btn-outline:hover,
+.btn.btn-outline:focus-visible,
+.area-panel .btn.btn-outline:hover,
+.area-panel .btn.btn-outline:focus-visible,
+.reviews-summary .btn.btn-outline:hover,
+.reviews-summary .btn.btn-outline:focus-visible {
+  color: #090909 !important;
+  background: #ff6900 !important;
+  border-color: #ff6900 !important;
+}
+
+.btn.btn-outline:hover span,
+.btn.btn-outline:focus-visible span,
+.area-panel .btn.btn-outline:hover span,
+.area-panel .btn.btn-outline:focus-visible span,
+.reviews-summary .btn.btn-outline:hover span,
+.reviews-summary .btn.btn-outline:focus-visible span {
+  color: #090909 !important;
+}
+
+/* Les appareils listés dans les cartes de la page Nos services restent lisibles */
+.service-feature .device-pills span,
+.service-feature-alt .device-pills span {
+  color: #ffffff !important;
+  background: #292929 !important;
+  border-color: rgba(255,255,255,.24) !important;
+}

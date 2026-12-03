@@ -1,0 +1,9 @@
+V DÉPANNAGE — CORRECTIF V10
+
+Remplacer uniquement : css/styles.css
+
+Corrections :
+- Le bouton « Voir les tarifs » et « Vérifier ma commune » sont blancs sur fond transparent avant survol, avec contour orange. Au survol, fond orange et texte noir.
+- Les listes d'appareils dans « Gros électroménager » et « Petit électroménager » de la page Nos services passent en texte blanc sur pastilles anthracite.
+
+Aucun HTML ni script n'est modifié.
