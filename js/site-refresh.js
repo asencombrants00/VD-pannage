@@ -2,42 +2,41 @@
   'use strict';
   document.documentElement.classList.add('js-ready');
 
-  const welcome = document.querySelector('.welcome-overlay');
+  const welcome = document.querySelector('.welcome-screen');
   if (welcome) {
-    let alreadyEntered = false;
-    try { alreadyEntered = sessionStorage.getItem('vd-site-entered') === '1'; } catch (_) {}
-    if (!alreadyEntered && !document.documentElement.classList.contains('welcome-active')) document.documentElement.classList.add('welcome-active');
-
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem('vd-welcome-seen') === '1'; } catch (_) {}
+    if (alreadySeen) {
+      document.documentElement.classList.remove('welcome-active');
+      welcome.hidden = true;
+    }
     const enter = document.querySelector('[data-enter-site]');
-    const closeWelcome = () => {
+    if (enter) enter.addEventListener('click', () => {
       welcome.classList.add('welcome-dismiss');
-      try { sessionStorage.setItem('vd-site-entered', '1'); } catch (_) {}
+      try { sessionStorage.setItem('vd-welcome-seen', '1'); } catch (_) {}
       window.setTimeout(() => {
         document.documentElement.classList.remove('welcome-active');
         welcome.hidden = true;
-      }, 580);
-    };
-    if (enter) enter.addEventListener('click', (event) => {
-      event.preventDefault();
-      closeWelcome();
+      }, 440);
     });
   }
 
-  const year = document.querySelectorAll('[data-current-year]');
-  year.forEach((node) => { node.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-current-year]').forEach((node) => {
+    node.textContent = String(new Date().getFullYear());
+  });
 
-  const revealItems = document.querySelectorAll('.reveal');
+  const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+          currentObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
+    }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+    items.forEach((item) => observer.observe(item));
   } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
+    items.forEach((item) => item.classList.add('is-visible'));
   }
 })();
