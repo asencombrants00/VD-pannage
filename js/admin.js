@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const ADMIN_EMAIL = 'vicenzo.mtln@gmail.com'; // Adresse autorisée côté serveur également.
+  const ADMIN_EMAIL = 'v.depannage@protonmail.com'; // Adresse autorisée côté serveur également.
   const config = window.VD_SUPABASE_CONFIG || {};
   const authPanel = document.getElementById('admin-auth-panel');
   const dashboard = document.getElementById('admin-dashboard');

@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL');
     const anonKey = getPublishableKey();
     const serviceKey = getServiceKey();
-    const adminEmail = (Deno.env.get('ADMIN_EMAIL') || 'vicenzo.mtln@gmail.com').toLowerCase();
+    const adminEmail = (Deno.env.get('ADMIN_EMAIL') || 'v.depannage@protonmail.com').toLowerCase();
     if (!supabaseUrl || !anonKey) throw new Error('Configuration Supabase incomplète.');
 
     const authorization = req.headers.get('Authorization') || '';
