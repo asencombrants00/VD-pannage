@@ -1,57 +1,46 @@
-/* Décorations saisonnières V Dépannage — couche décorative non intrusive */
-#vd-seasonal-decor {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  overflow: hidden;
-  pointer-events: none;
-  contain: layout style;
-}
-#vd-seasonal-decor .vd-season-particle {
-  position: absolute;
-  top: -9vh;
-  left: var(--x);
-  font-size: var(--size);
-  line-height: 1;
-  opacity: var(--opacity, .62);
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,.12));
-  animation: vd-season-fall var(--duration) linear var(--delay) infinite;
-  will-change: transform;
-}
-#vd-seasonal-decor.vd-season-summer .vd-season-particle,
-#vd-seasonal-decor.vd-season-winter .vd-season-particle,
-#vd-seasonal-decor.vd-season-christmas .vd-season-particle {
-  text-shadow: 0 0 9px rgba(255,255,255,.55);
-}
-#vd-seasonal-decor .vd-season-garland {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 25px;
-  opacity: .8;
-  background:
-    radial-gradient(circle at 5% 8px, #f8d45c 0 3px, transparent 4px),
-    radial-gradient(circle at 15% 13px, #e65d50 0 3px, transparent 4px),
-    radial-gradient(circle at 25% 8px, #69b879 0 3px, transparent 4px),
-    radial-gradient(circle at 35% 13px, #f8d45c 0 3px, transparent 4px),
-    radial-gradient(circle at 45% 8px, #e65d50 0 3px, transparent 4px),
-    radial-gradient(circle at 55% 13px, #69b879 0 3px, transparent 4px),
-    radial-gradient(circle at 65% 8px, #f8d45c 0 3px, transparent 4px),
-    radial-gradient(circle at 75% 13px, #e65d50 0 3px, transparent 4px),
-    radial-gradient(circle at 85% 8px, #69b879 0 3px, transparent 4px),
-    radial-gradient(circle at 95% 13px, #f8d45c 0 3px, transparent 4px);
-  -webkit-mask-image: linear-gradient(#000, transparent);
-  mask-image: linear-gradient(#000, transparent);
-}
-@keyframes vd-season-fall {
-  0% { transform: translate3d(0,-8vh,0) rotate(0deg); }
-  50% { transform: translate3d(24px,52vh,0) rotate(180deg); }
-  100% { transform: translate3d(-18px,112vh,0) rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #vd-seasonal-decor .vd-season-particle { animation: none; top: auto; bottom: 8px; opacity: .48; }
-}
-@media print {
-  #vd-seasonal-decor { display: none !important; }
-}
+/* Décorations saisonnières V Dépannage — couche décorative toujours derrière le contenu. */
+.vd-season-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+body>:not(.vd-season-layer):not(.vd-season-banner){position:relative;z-index:1}
+.vd-season-banner{position:relative;z-index:2;isolation:isolate;width:100%;min-height:88px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:13px 170px;background:#16334b;color:#fff;text-align:center;box-shadow:0 3px 12px #00000018}
+.vd-season-banner__title{position:relative;z-index:3;margin:0;font:800 clamp(18px,2.4vw,27px)/1.15 system-ui,sans-serif;letter-spacing:.02em;text-shadow:0 2px 4px #0005}
+.vd-season-banner__subtitle{display:block;margin-top:5px;font:500 12px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.vd-season-banner__scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* Noël */
+.vd-season-banner--christmas{background:linear-gradient(110deg,#123b35,#1e6650 52%,#123b35)}
+.vd-xmas-person{position:absolute;bottom:7px;font-size:39px;line-height:1;filter:drop-shadow(0 2px 2px #0004);animation:vd-bob 1.8s ease-in-out infinite}
+.vd-xmas-person--left{left:5%;animation-delay:-.4s}.vd-xmas-person--right{right:5%;transform:scaleX(-1);animation-delay:-1s}
+.vd-snowball{position:absolute;left:17%;top:30px;font-size:17px;animation:vd-snowball 2.2s ease-in-out infinite}
+.vd-snowball--two{animation-delay:-1.1s;animation-direction:reverse}
+.vd-season-banner--christmas:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;inset:5px 0 auto;text-align:center;color:#fff9;letter-spacing:2.5em;font-size:10px}
+/* Automne */
+.vd-season-banner--autumn{background:linear-gradient(105deg,#713c22,#c16b2d 50%,#713c22)}
+.vd-leaf{position:absolute;top:-25px;font-size:25px;animation:vd-leaf-fall 4.8s linear infinite}
+.vd-leaf:nth-child(2){animation-delay:-1.2s}.vd-leaf:nth-child(3){animation-delay:-2.4s}.vd-leaf:nth-child(4){animation-delay:-3.6s}
+/* Été */
+.vd-season-banner--summer{background:linear-gradient(#1685b4 0%,#62c6d6 63%,#087b9a 64%,#07516c 100%)}
+.vd-sun{position:absolute;left:12%;bottom:16px;width:48px;height:48px;border-radius:50%;background:#ffdf53;box-shadow:0 0 0 9px #ffdf5330,0 0 24px #fff5;animation:vd-sunrise 5s ease-in-out infinite alternate}
+.vd-sun:before{content:"◡";position:absolute;left:14px;top:25px;color:#a95b25;font:bold 24px/1 system-ui}
+.vd-sun:after{content:"•  •";position:absolute;left:11px;top:10px;color:#a95b25;font:bold 12px/1 system-ui;letter-spacing:5px}
+.vd-wave{position:absolute;bottom:0;left:-10%;width:120%;height:18px;border-top:2px solid #d5faff99;border-radius:50%;animation:vd-wave 4s ease-in-out infinite alternate}
+.vd-wave--two{bottom:8px;opacity:.65;animation-delay:-2s}
+/* Printemps */
+.vd-season-banner--spring{background:linear-gradient(105deg,#367b57,#78b96d 50%,#367b57)}
+.vd-flower{position:absolute;bottom:5px;font-size:30px;transform-origin:bottom center;animation:vd-flower-sway 2.5s ease-in-out infinite}
+.vd-flower:nth-child(2){animation-delay:-.8s}.vd-flower:nth-child(3){animation-delay:-1.6s}
+.vd-butterfly{position:absolute;top:12px;font-size:23px;animation:vd-butterfly 6s ease-in-out infinite}
+/* Particules d'arrière-plan : jamais au-dessus du texte ou des commandes. */
+.vd-particle{position:absolute;top:-8vh;left:var(--x);font-size:var(--size);opacity:var(--opacity,.65);animation:vd-particle-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+.vd-season-layer--christmas .vd-particle{color:#fff;text-shadow:0 1px 3px #789}
+.vd-season-layer--autumn .vd-particle{filter:drop-shadow(0 1px 1px #70401b55)}
+.vd-season-layer--summer .vd-particle{color:#fff6a8}
+.vd-season-layer--spring .vd-particle{filter:drop-shadow(0 1px 1px #426b3b55)}
+@keyframes vd-particle-fall{to{transform:translate3d(var(--drift),115vh,0) rotate(480deg)}}
+@keyframes vd-bob{50%{translate:0 -5px}}
+@keyframes vd-snowball{0%{transform:translate(0,0) scale(.8);opacity:0}15%{opacity:1}75%{transform:translate(66vw,22px) scale(1.05);opacity:1}100%{transform:translate(72vw,32px) scale(.5);opacity:0}}
+@keyframes vd-leaf-fall{0%{transform:translate(0,-5px) rotate(0)}100%{transform:translate(45px,120px) rotate(360deg)}}
+@keyframes vd-sunrise{from{transform:translateY(17px)}to{transform:translateY(-7px)}}
+@keyframes vd-wave{to{transform:translateX(24px) scaleY(.8)}}
+@keyframes vd-flower-sway{50%{transform:rotate(9deg)}}
+@keyframes vd-butterfly{0%{transform:translateX(-20px) translateY(12px)}50%{transform:translateX(35vw) translateY(-2px)}100%{transform:translateX(75vw) translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.vd-season-layer,.vd-season-banner *{animation:none!important;scroll-behavior:auto!important}.vd-particle{display:none}}
+@media(max-width:600px){.vd-season-banner{min-height:76px;padding:12px 70px}.vd-season-banner__subtitle{font-size:10px}.vd-xmas-person{font-size:27px}.vd-sun{left:4%;width:38px;height:38px}.vd-season-banner--christmas:after{letter-spacing:1em}}
