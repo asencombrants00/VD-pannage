@@ -11,8 +11,13 @@
     const forced=aliases[(params.get('saison')||'').toLowerCase()];
     if(forced) return forced;
     let preview='';
-    try{preview=localStorage.getItem('vd-season-preview')||'';}catch(e){}
-    const saved=aliases[preview.toLowerCase()];
+    try {
+      const appearance=JSON.parse(localStorage.getItem('vd_site_appearance_v1')||'{}');
+      preview=(appearance && appearance.season) || localStorage.getItem('vd-season-preview') || '';
+    } catch(e) {
+      try{preview=localStorage.getItem('vd-season-preview')||'';}catch(ignore){}
+    }
+    const saved=aliases[String(preview).toLowerCase()];
     if(saved) return saved;
     const now=new Date(),m=now.getMonth()+1,d=now.getDate();
     if((m===11&&d>=20)||m===12||(m===1&&d<=7)) return 'christmas';
