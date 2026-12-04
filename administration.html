@@ -105,11 +105,16 @@
         <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Apparence</p><h2>Animations et sections</h2></div></div>
         <div class="vd-admin-fields">
           <div class="vd-admin-field"><label for="admin-motion">Animations du site</label><select id="admin-motion"><option value="none">Désactivées</option><option value="soft">Discrètes</option><option value="glow">Discrètes avec lueurs orange</option></select></div>
-          <div class="vd-admin-field"><label for="vd-admin-season">Décoration saisonnière</label><select id="vd-admin-season"><option value="none">Aucune décoration</option><option value="spring">Printemps 🌸</option><option value="summer">Été ☀️</option><option value="autumn">Automne 🍂</option><option value="christmas">Noël 🎄</option></select><small>Le choix est enregistré dans ce navigateur. Le site ouvert dans ce même navigateur affichera la saison choisie.</small></div>
-          <p id="vd-admin-season-status" role="status" aria-live="polite" class="vd-admin-field-wide" style="margin:0;font-size:13px"></p>
           <label class="vd-admin-toggle"><input id="admin-gallery-enabled" type="checkbox"><span class="vd-admin-toggle-ui"></span><span><strong>Afficher la galerie sur l’accueil</strong><small>La galerie s’affiche dès qu’elle contient au moins une photo publiée.</small></span></label>
         </div>
         <div class="vd-admin-actions"><button class="vd-admin-primary" id="admin-save-settings" type="button">Enregistrer l’apparence</button></div>
+      </section>
+
+
+      <section class="vd-admin-card" id="vd-season-admin-card">
+        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Décorations</p><h2>Saison du site</h2><p class="vd-admin-card-intro">Choisissez la décoration affichée à tous les visiteurs.</p></div></div>
+        <div class="vd-admin-fields"><div class="vd-admin-field"><label for="vd-season-select">Saison à publier</label><select id="vd-season-select"><option value="none">Aucune décoration</option><option value="spring">Printemps</option><option value="summer">Été</option><option value="autumn">Automne</option><option value="winter">Hiver</option><option value="christmas">Noël</option></select></div></div>
+        <div class="vd-admin-actions"><button class="vd-admin-primary" id="vd-season-save" type="button">Publier la saison</button><span id="vd-season-status" role="status" aria-live="polite"></span></div>
       </section>
 
       <section class="vd-admin-card">
@@ -129,33 +134,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/client-config.js"></script>
   <script src="js/admin.js"></script>
-
-<script id="vd-admin-season-sync">
-(function(){
-  'use strict';
-  const KEY='vd_site_appearance_v1';
-  const select=document.getElementById('vd-admin-season');
-  const save=document.getElementById('admin-save-settings');
-  const status=document.getElementById('vd-admin-season-status');
-  if(!select || !save) return;
-  function readConfig(){
-    try { return JSON.parse(localStorage.getItem(KEY)||'{}') || {}; }
-    catch(e){ return {}; }
-  }
-  const initial=readConfig();
-  if(['none','spring','summer','autumn','christmas'].includes(initial.season)) select.value=initial.season;
-  save.addEventListener('click',function(){
-    const cfg=readConfig();
-    cfg.season=select.value;
-    try {
-      localStorage.setItem(KEY,JSON.stringify(cfg));
-      status.textContent='Saison enregistrée dans ce navigateur. Ouvre le site public dans ce même navigateur puis actualise-le.';
-    } catch(e) {
-      status.textContent='Enregistrement impossible dans le stockage local de ce navigateur.';
-    }
-  });
-})();
-</script>
-
+  <script src="js/season-supabase-config.js"></script>
+  <script src="js/season-admin.js"></script>
 </body>
 </html>
