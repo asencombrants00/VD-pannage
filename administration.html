@@ -12,6 +12,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin-tools.css">
+<style>
+.vd-admin-quote-frame-wrap{width:100%;height:min(1100px,78vh);min-height:650px;overflow:hidden;border:1px solid #343434;border-radius:12px;background:#090909}
+#admin-quote-frame{display:block;width:100%;height:100%;border:0;background:#090909}
+@media(max-width:700px){.vd-admin-quote-frame-wrap{height:82vh;min-height:620px}}
+</style>
 </head>
 <body class="vd-admin-page">
   <header class="vd-admin-topbar">
@@ -53,30 +58,18 @@
         <button class="vd-admin-secondary" id="admin-signout" type="button">Déconnexion</button>
       </div>
       <div class="vd-admin-notice" id="admin-dashboard-status" role="status" aria-live="polite">Chargement du contenu du site…</div>
-      <div style="margin:18px 0 24px;">
-  <a
-    href="devis-en-ligne.html"
-    target="_blank"
-    rel="noopener"
-    style="
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      padding:14px 22px;
-      background:#ff5a00;
-      color:#fff;
-      font-family:Montserrat,Arial,sans-serif;
-      font-weight:800;
-      font-size:14px;
-      text-decoration:none;
-      border-radius:8px;
-      box-shadow:0 4px 14px #ff5a0033;
-    "
-  >
-    Devis en ligne <span aria-hidden="true">→</span>
-  </a>
-</div>
+      <section class="vd-admin-card" id="admin-quote-card">
+        <div class="vd-admin-card-head">
+          <div><p class="vd-admin-kicker">Gestion commerciale</p><h2>Devis en ligne</h2>
+          <p class="vd-admin-card-intro">Créez, modifiez et exportez vos devis directement depuis cette page d’administration.</p></div>
+        </div>
+        <div class="vd-admin-actions">
+          <button class="vd-admin-primary" id="admin-open-quote" type="button" aria-expanded="true">Afficher / masquer le devis</button>
+        </div>
+        <div class="vd-admin-quote-frame-wrap" id="admin-quote-frame-wrap">
+          <iframe id="admin-quote-frame" title="Outil de création de devis" src="devis-en-ligne.html" loading="lazy"></iframe>
+        </div>
+      </section>
 
       <form id="admin-content-form" class="vd-admin-card">
         <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Contenu</p><h2>Textes du site</h2></div></div>
@@ -124,6 +117,19 @@
     </section>
   </main>
 
+  <script>
+    (() => {
+      const button = document.getElementById('admin-open-quote');
+      const wrap = document.getElementById('admin-quote-frame-wrap');
+      if (!button || !wrap) return;
+      button.addEventListener('click', () => {
+        const hidden = wrap.hidden;
+        wrap.hidden = !hidden;
+        button.setAttribute('aria-expanded', String(hidden));
+        if (hidden) document.getElementById('admin-quote-frame').contentWindow.location.reload();
+      });
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/client-config.js"></script>
   <script src="js/admin.js"></script>
