@@ -28,7 +28,7 @@
   }
   async function getPublishedSeason(){
     const url=SUPABASE_URL+'/rest/v1/site_appearance?select=season&id=eq.global&limit=1&_='+Date.now();
-    const response=await fetch(url,{method:'GET',cache:'no-store',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,Accept:'application/json'}});
+    const response=await fetch(url,{method:'GET',cache:'no-store',headers:{apikey:SUPABASE_KEY,Accept:'application/json'}});
     if(!response.ok) throw new Error('Supabase HTTP '+response.status);
     const rows=await response.json();
     if(!Array.isArray(rows)||!rows.length) throw new Error('Aucune saison publiée trouvée.');
@@ -43,7 +43,7 @@
   else {
     try { season=await getPublishedSeason(); }
     catch(error){
-      console.warn('[V Dépannage] Impossible de lire la saison Supabase ; utilisation du réglage local/calendrier.',error);
+      console.error('[V Dépannage] Lecture Supabase impossible. Vérifiez la clé publique et la policy SELECT RLS.',error);
       try{season=normalize(localStorage.getItem(CACHE_KEY));}catch(e){}
       if(!season){
         try{const appearance=JSON.parse(localStorage.getItem('vd_site_appearance_v1')||'{}');season=normalize(appearance.season);}catch(e){}
