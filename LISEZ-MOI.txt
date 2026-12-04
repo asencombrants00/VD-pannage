@@ -1,13 +1,44 @@
-V DÉPANNAGE — VERSION DE BASE AVEC MODIFICATIONS CIBLÉES
+V DÉPANNAGE — FICHIERS DE CONNEXION SUPABASE
+============================================
 
-Base : fichiers originaux transmis dans la conversation.
+1) À COPIER DANS LE DÉPÔT GITHUB (à la racine du dépôt, en conservant les dossiers)
 
-Modifications :
-- devis-en-ligne.html repart du modèle utilisateur « Site Devis.html » ; retrait de la synchronisation cloud/Supabase ; barre principale limitée à Créer / Modifier un devis, Exporter le PDF et Nouveau Devis ; ajout d’un bouton d’enregistrement dans l’écran du devis ; impression A4 sur une page.
-- administration.html : choix de couleur, animations de boutons, décorations Printemps/Été/Hiver/Noël ; lien devis sans nouvel onglet.
-- pages publiques : ajout d’un unique script de chargement d’apparence ; aucun texte, menu, section ou contenu de page n’a été refait.
-- js/site-appearance.js : application de la couleur, animation et décoration saisonnière.
+- js/client-config.js
+- supabase/admin-setup.sql
+- supabase/config.toml
+- supabase/functions/admin-otp/index.ts
 
-IMPORTANT : les réglages sont enregistrés dans le stockage local du navigateur (localStorage). Les fichiers fournis ne contenaient pas le vrai js/client-config.js, js/admin.js ni les fonctions serveur de publication. Les réglages d’apparence ne sont donc pas synchronisés automatiquement entre appareils/visiteurs. Le CMS existant reste référencé tel quel.
+Si les fichiers supabase/admin-setup.sql, supabase/config.toml et
+supabase/functions/admin-otp/index.ts existent déjà avec le contenu du pack
+administrateur V1, ne les dupliquez pas : conservez-les. Le fichier essentiel
+à ajouter/corriger maintenant est js/client-config.js.
 
-Le fichier « Site Devis.html » original est conservé comme modèle de référence.
+Le fichier client-config.example.js à la racine n'est qu'un modèle non utilisé.
+Ne le renommez pas en client-config.js à la racine. Les pages chargent bien
+js/client-config.js.
+
+2) À EXÉCUTER DANS SUPABASE (et NON dans GitHub)
+
+- Ouvrir Supabase > SQL Editor > New query.
+- Ouvrir le fichier supabase/admin-setup.sql depuis ce pack.
+- Copier tout son contenu dans SQL Editor et cliquer Run une seule fois.
+
+3) CE QUI DOIT RESTER SECRET — NE JAMAIS METTRE DANS GITHUB
+
+- La clé secrète Supabase / service_role.
+- RESEND_API_KEY.
+- OTP_PEPPER.
+- Le mot de passe administrateur.
+
+La clé sb_publishable_ présente dans js/client-config.js est une clé publique
+prévue pour être utilisée dans le navigateur. Les tables doivent rester
+protégées par les règles RLS fournies dans le SQL.
+
+4) IMPORTANT : L'ADMINISTRATION N'EST PAS ENCORE OPÉRATIONNELLE À CE STADE.
+
+Il faut encore créer/inviter l'utilisateur administrateur dans Supabase Auth,
+configurer les secrets de l'Edge Function admin-otp et déployer cette fonction.
+Le guide complet du pack administrateur V1 contient ces étapes.
+
+Adresse administrateur prévue : vicenzo.mtln@gmail.com
+Project URL : https://zrncmlhizrdmrtmfopqf.supabase.co
