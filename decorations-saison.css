@@ -1,5 +1,12 @@
 /* Décorations saisonnières V Dépannage — couche décorative toujours derrière le contenu. */
 .vd-season-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+/* Les décorations restent derrière les textes et hors de la navigation. */
+body>:not(.vd-season-layer):not(.vd-season-banner).announcement{position:relative;z-index:30}
+body>:not(.vd-season-layer):not(.vd-season-banner).site-header{z-index:30;background:#08090a}
+.vd-season-banner__scene{z-index:1}
+.vd-season-banner__title{z-index:3;max-width:100%;overflow-wrap:anywhere}
+.vd-season-banner__scene .vd-particle--banner{top:-18%;left:var(--x);font-size:var(--size);opacity:var(--opacity,.65);animation:vd-banner-particle-fall var(--duration) linear var(--delay) infinite}
+@keyframes vd-banner-particle-fall{to{transform:translate3d(var(--drift),135px,0) rotate(260deg)}}
 body>:not(.vd-season-layer):not(.vd-season-banner){position:relative;z-index:1}
 .vd-season-banner{position:relative;z-index:2;isolation:isolate;width:100%;min-height:88px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:13px 170px;background:#16334b;color:#fff;text-align:center;box-shadow:0 3px 12px #00000018}
 .vd-season-banner__title{position:relative;z-index:3;margin:0;font:800 clamp(18px,2.4vw,27px)/1.15 system-ui,sans-serif;letter-spacing:.02em;text-shadow:0 2px 4px #0005}
@@ -44,3 +51,11 @@ body>:not(.vd-season-layer):not(.vd-season-banner){position:relative;z-index:1}
 @keyframes vd-butterfly{0%{transform:translateX(-20px) translateY(12px)}50%{transform:translateX(35vw) translateY(-2px)}100%{transform:translateX(75vw) translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.vd-season-layer,.vd-season-banner *{animation:none!important;scroll-behavior:auto!important}.vd-particle{display:none}}
 @media(max-width:600px){.vd-season-banner{min-height:76px;padding:12px 70px}.vd-season-banner__subtitle{font-size:10px}.vd-xmas-person{font-size:27px}.vd-sun{left:4%;width:38px;height:38px}.vd-season-banner--christmas:after{letter-spacing:1em}}
+
+.vd-season-banner__title{max-width:min(100%,980px);padding:0 12px;font-size:clamp(16px,2.1vw,25px);line-height:1.22}
+@media(max-width:600px){.vd-season-banner{padding:12px 58px;min-height:82px}.vd-season-banner__title{font-size:clamp(14px,4vw,18px)}}
+
+/* Décorations visibles sur le fond noir de la zone d'accueil, sous son contenu. */
+.hero-section{position:relative;isolation:isolate}
+.hero-section>.vd-season-inset-layer{position:absolute;inset:0;z-index:0}
+.hero-section>.hero-content{position:relative;z-index:1}
