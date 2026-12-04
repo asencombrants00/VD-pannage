@@ -126,7 +126,6 @@ td textarea.grow-field:focus{background:#fff8f3}
 /* Export PDF fiable par impression native : seuls les éléments du devis sont imprimés. */
 @media print {
   html, body { background:#fff !important; }
-  #vdCloudPanel, #followupView, #calendarView, #appointmentModal,
   .workspace, .toolbar, .line-actions, .hint, .widget-open-button {
     display:none !important;
   }
@@ -147,25 +146,14 @@ td textarea.grow-field:focus{background:#fff8f3}
 </style>
 
 <style>
-#vdCloudPanel{position:fixed;z-index:99999;right:14px;bottom:14px;width:min(340px,calc(100vw - 28px));background:#171717;color:#fff;border:1px solid #f28c28;border-radius:12px;padding:14px;box-shadow:0 8px 30px #0005;font:14px Arial,sans-serif}
-#vdCloudPanel h3{margin:0 0 8px;color:#f28c28;font-size:16px}#vdCloudPanel p{margin:6px 0 10px;line-height:1.35}#vdCloudPanel input{box-sizing:border-box;width:100%;padding:9px;margin:4px 0;border:1px solid #777;border-radius:6px;background:#fff;color:#111}#vdCloudPanel button{padding:9px 11px;margin:5px 5px 0 0;border:0;border-radius:6px;background:#f28c28;color:#111;font-weight:bold;cursor:pointer}#vdCloudPanel button.secondary{background:#444;color:#fff}#vdCloudStatus{font-size:12px;color:#ddd;margin-top:8px}#vdCloudPanel .vd-row{display:flex;gap:6px}#vdCloudPanel .vd-row button{flex:1}#vdCloudEmail{font-size:12px;color:#ddd;overflow-wrap:anywhere}
-@media(max-width:600px){#vdCloudPanel{right:8px;bottom:8px;width:calc(100vw - 16px)}}
+
 
 /* Contrôles repliables et identité V Dépannage */
 .toolbar{display:block;padding:8px 14px}
 .toolbar-topline{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;min-height:34px}
 .brand-mark{display:flex;align-items:center;gap:9px;color:#fff;font-size:12px;letter-spacing:1.2px}
 .brand-mark span{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--orange);color:#fff;font-size:21px;font-weight:900;line-height:1}
-.fold-toggle,.cloud-fold-toggle{display:inline-grid;place-items:center;border:2px solid var(--orange)!important;background:#172027!important;color:var(--orange)!important;border-radius:50%!important;width:34px;height:34px;padding:0!important;font-size:22px;line-height:1;font-weight:900;cursor:pointer}
 .toolbar-content{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0 3px}
-#mainToolbar.toolbar-collapsed .toolbar-content{display:none}
-#mainToolbar.toolbar-collapsed{padding-bottom:8px}
-#vdCloudPanel .cloud-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#vdCloudPanel .cloud-fold-toggle{flex:0 0 30px;width:30px;height:30px;font-size:19px;margin:0;padding:0}
-#vdCloudPanel.cloud-collapsed{width:auto;min-width:245px;padding:9px 12px}
-#vdCloudPanel.cloud-collapsed>*:not(h3){display:none!important}
-#vdCloudPanel.cloud-collapsed h3{margin:0;font-size:13px}
-#vdCloudPanel.cloud-collapsed .cloud-fold-toggle{transform:rotate(180deg)}
 @media(max-width:850px){
  body{overflow-x:hidden}
  .sheet{width:calc(100vw - 16px)!important;min-height:0;margin:8px auto!important;padding:0 3mm!important;transform:none!important;overflow:hidden}
@@ -186,14 +174,12 @@ td textarea.grow-field:focus{background:#fff8f3}
  .workspace{max-width:calc(100vw - 12px);overflow:hidden}
  .calendar-grid{gap:2px}
  .calendar-cell{min-width:0;overflow:hidden}
- #vdCloudPanel{max-width:calc(100vw - 16px)}
 }
 
 
 @page { size: A4 portrait; margin: 0; }
 @media print {
   html, body { width:210mm!important; height:297mm!important; margin:0!important; padding:0!important; overflow:hidden!important; background:#fff!important; }
-  #vdCloudPanel, #followupView, #calendarView, #appointmentModal,
   .workspace, .toolbar, .line-actions, .hint, .widget-open-button { display:none!important; }
   #quoteSheet, .sheet {
     display:flex!important; position:absolute!important; top:0!important; left:0!important;
@@ -207,38 +193,18 @@ td textarea.grow-field:focus{background:#fff8f3}
   .sheet input, .sheet textarea, .sheet select { max-height:9mm!important; overflow:hidden!important; }
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="vd-quote-clean-toolbar">
+#followupView,#calendarView,.line-actions,.widget-open-button{display:none!important}
+.toolbar-topline{display:none!important}
+</style>
 </head>
 <body>
-<div id="vdCloudPanel">
- <h3 class="cloud-heading"><span>Synchronisation V Dépannage</span><button type="button" class="cloud-fold-toggle" id="cloudFoldButton" aria-expanded="true" aria-label="Masquer la synchronisation" onclick="toggleCloudPanel()">⌄</button></h3>
- <div id="vdCloudAuth">
-  <p>Connecte-toi avec le même compte sur ton ordinateur et ton iPhone pour retrouver les mêmes devis et rendez-vous.</p>
-  <input id="vdCloudEmailInput" type="email" autocomplete="email" placeholder="Adresse e-mail">
-  <input id="vdCloudPasswordInput" type="password" autocomplete="current-password" placeholder="Mot de passe">
-  <div class="vd-row"><button onclick="vdCloudSignIn()">Connexion</button><button class="secondary" onclick="vdCloudSignUp()">Créer mon compte</button></div>
- </div>
- <div id="vdCloudLogged" hidden><div id="vdCloudEmail"></div><div class="vd-row"><button onclick="vdCloudSyncNow()">Synchroniser</button><button class="secondary" onclick="vdCloudSignOut()">Déconnexion</button></div></div>
- <div id="vdCloudStatus">Données conservées sur cet appareil tant que tu n'es pas connecté.</div>
-</div>
-
 <div class="toolbar" id="mainToolbar">
-  <div class="toolbar-topline">
-    <div class="brand-mark" aria-label="V Dépannage"><span>V</span><strong>V DÉPANNAGE</strong></div>
-    <button type="button" class="fold-toggle" id="toolbarFoldButton" aria-expanded="true" aria-label="Replier la barre d’outils" onclick="toggleToolbar()">⌃</button>
-  </div>
   <div class="toolbar-content" id="toolbarContent">
-    <button class="primary" onclick="saveQuote()">Enregistrer le devis</button>
-    <button class="secondary" onclick="showWorkspace('quote')">Créer / modifier un devis</button>
-    <button class="secondary" onclick="showWorkspace('followup')">Suivi client</button>
-    <button class="secondary" onclick="showWorkspace('calendar')">Calendrier</button>
-    <button class="secondary" onclick="openDesktopWidget()">Widget bureau</button>
-    <button class="secondary" onclick="downloadBackup()">Exporter sauvegarde</button>
-    <button class="secondary" onclick="document.getElementById('backupFile').click()">Importer sauvegarde</button>
-    <input accept="application/json" hidden="" id="backupFile" onchange="importBackup(event)" type="file"/>
-    <button class="secondary" onclick="downloadPDF()">Télécharger le PDF</button>
-    <button class="secondary" onclick="newQuote()">Nouveau devis</button>
-    <span class="hint">Remplis les champs directement sur la fiche. Le PDF reprend la mise en page.</span>
+    <button class="secondary" type="button" onclick="saveQuote();showWorkspace('quote')">Créer / Modifier un devis</button>
+    <button class="secondary" type="button" onclick="downloadPDF()">Exporter le PDF</button>
+    <button class="primary" type="button" onclick="newQuote()">Nouveau Devis</button>
   </div>
 </div>
 <main class="sheet">
@@ -424,9 +390,6 @@ function newQuote(){
 })();
 </script>
 <script>
-function toggleToolbar(){const el=document.getElementById('mainToolbar');const btn=document.getElementById('toolbarFoldButton');const folded=el.classList.toggle('toolbar-collapsed');btn.textContent=folded?'⌄':'⌃';btn.setAttribute('aria-expanded',String(!folded));btn.setAttribute('aria-label',folded?'Déplier la barre d’outils':'Replier la barre d’outils');try{localStorage.setItem('vdep_toolbar_collapsed',folded?'1':'0')}catch{}}
-function toggleCloudPanel(){const el=document.getElementById('vdCloudPanel');const btn=document.getElementById('cloudFoldButton');const folded=el.classList.toggle('cloud-collapsed');btn.textContent=folded?'⌃':'⌄';btn.setAttribute('aria-expanded',String(!folded));btn.setAttribute('aria-label',folded?'Afficher la synchronisation':'Masquer la synchronisation');try{localStorage.setItem('vdep_cloud_collapsed',folded?'1':'0')}catch{}}
-(function restoreFoldStates(){try{if(localStorage.getItem('vdep_toolbar_collapsed')==='1'){document.getElementById('mainToolbar')?.classList.add('toolbar-collapsed');const b=document.getElementById('toolbarFoldButton');if(b){b.textContent='⌄';b.setAttribute('aria-expanded','false')}}if(localStorage.getItem('vdep_cloud_collapsed')==='1'){document.getElementById('vdCloudPanel')?.classList.add('cloud-collapsed');const b=document.getElementById('cloudFoldButton');if(b){b.textContent='⌃';b.setAttribute('aria-expanded','false')}}}catch{}})();
 // Gestion V Dépannage : stockage local automatique + suivi + calendrier.
 const VD_STORE='vd_devis_workspace_v2';
 let currentQuoteId=null, pendingAppointmentId=null, standaloneAppointmentId=null, appointmentMode='quote';
@@ -511,8 +474,7 @@ function allCalendarEvents(){const st=readStore();return [...st.quotes.filter(q=
 function renderCalendar(){const grid=document.getElementById('calendarGrid');if(!grid)return;const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();document.getElementById('calendarTitle').textContent=calendarMonth.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const names=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];grid.innerHTML=names.map(n=>`<div class="calendar-cell weekday">${n}</div>`).join('');let offset=(new Date(y,m,1).getDay()+6)%7;for(let i=0;i<offset;i++)grid.innerHTML+='<div class="calendar-cell empty"></div>';const count=new Date(y,m+1,0).getDate(),events=allCalendarEvents();for(let day=1;day<=count;day++){const date=`${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,ev=events.filter(a=>a.date===date);grid.innerHTML+=`<button class="calendar-cell ${ev.length?'has-event':''} ${selectedCalendarDate===date?'selected':''}" onclick="selectCalendarDate('${date}')"><strong>${day}</strong>${ev.map(a=>`<small>${esc(a.name||'Client')}</small>`).join('')}</button>`;}if(selectedCalendarDate)showDay(selectedCalendarDate);}
 function selectCalendarDate(date){selectedCalendarDate=date;renderCalendar();showDay(date);}
 function showDay(date){const events=allCalendarEvents().filter(a=>a.date===date).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const root=document.getElementById('dayDetails');root.innerHTML=`<strong>${new Date(date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</strong><br><button class="primary" onclick="openStandaloneAppointment('${date}')">+ Ajouter un rendez-vous à cette date</button>`+(events.length?events.map(a=>`<div class="day-event"><strong>${esc(a.name||'Client')}</strong> — ${esc(a.time)}<br>${esc(a.reason)}${a.quote?`<br><button class="view-quote" onclick="loadQuote('${a.id}')">Voir le devis</button>`:`<br><button onclick="editStandaloneAppointment('${a.id}')">Modifier le rendez-vous</button>`}</div>`).join(''):'<p>Aucun rendez-vous prévu ce jour.</p>');}
-function downloadBackup(){const blob=new Blob([JSON.stringify(readStore(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sauvegarde_VD_Depannage.json';a.click();URL.revokeObjectURL(url);}
-function importBackup(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.quotes))throw new Error();writeStore(data);renderFollowup();renderCalendar();alert('Sauvegarde importée avec succès.');}catch{alert('Fichier de sauvegarde invalide.');}};reader.readAsText(file);ev.target.value='';}
+catch{alert('Fichier de sauvegarde invalide.');}};reader.readAsText(file);ev.target.value='';}
 // Chaque frappe et chaque changement de champ est sauvegardé automatiquement après le premier enregistrement.
 document.querySelector('.sheet').addEventListener('input',()=>{if(currentQuoteId)autosave();});
 document.querySelector('.sheet').addEventListener('change',()=>{if(currentQuoteId)autosave();});
@@ -553,43 +515,5 @@ window.addEventListener('storage',e=>{if(e.key===VD_STORE){renderFollowup();rend
 })();
 </script>
 
-<script>
-// Synchronisation cloud privée : une ligne JSON par compte, protégée par RLS.
-const VD_SUPABASE_URL='https://wqlxlwlempndahuoprrv.supabase.co';
-const VD_SUPABASE_KEY='sb_publishable_jHpnA8d7c5qDTKxw633xvA_GP8C7kf1';
-const vdCloud = window.supabase.createClient(VD_SUPABASE_URL, VD_SUPABASE_KEY);
-let vdCloudUser=null, vdCloudBusy=false, vdCloudTimer=null;
-const vdCloudStatus=(msg)=>{const e=document.getElementById('vdCloudStatus');if(e)e.textContent=msg;};
-const vdCloudLocalRead=()=>{try{return JSON.parse(localStorage.getItem(VD_STORE))||{quotes:[]}}catch{return {quotes:[]}}};
-// Surcharge de l'écriture locale : la sauvegarde sur l'appareil reste immédiate.
-function writeStore(data){localStorage.setItem(VD_STORE,JSON.stringify(data));if(vdCloudUser){clearTimeout(vdCloudTimer);vdCloudTimer=setTimeout(()=>vdCloudPush(data),700);}}
-async function vdCloudPush(data=vdCloudLocalRead()){
- if(!vdCloudUser||vdCloudBusy)return;
- vdCloudBusy=true;vdCloudStatus('Synchronisation en cours…');
- try{const {error}=await vdCloud.from('vd_app_data').upsert({user_id:vdCloudUser.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;vdCloudStatus('Synchronisé. Tes données sont à jour.');}
- catch(e){console.error(e);vdCloudStatus('Échec de synchronisation : '+(e.message||'vérifie la table et les règles SQL.'));}
- finally{vdCloudBusy=false;}
-}
-function vdMergeStores(local,remote){const map=new Map();for(const q of (remote?.quotes||[]))map.set(q.id,q);for(const q of (local?.quotes||[])){const old=map.get(q.id);if(!old||new Date(q.savedAt||q.updatedAt||0)>new Date(old.savedAt||old.updatedAt||0))map.set(q.id,q);}const apptMap=new Map();for(const a of (remote?.appointments||[]))apptMap.set(a.id,a);for(const a of (local?.appointments||[]))apptMap.set(a.id,a);return {quotes:[...map.values()].sort((a,b)=>new Date(b.savedAt||b.createdAt||0)-new Date(a.savedAt||a.createdAt||0)),appointments:[...apptMap.values()]};}
-async function vdCloudLoad(){
- if(!vdCloudUser)return;
- vdCloudBusy=true;vdCloudStatus('Récupération des devis du compte…');
- try{
-  const {data:row,error}=await vdCloud.from('vd_app_data').select('data').eq('user_id',vdCloudUser.id).maybeSingle();if(error)throw error;
-  const local=vdCloudLocalRead();
-  if(row?.data){const merged=vdMergeStores(local,row.data);localStorage.setItem(VD_STORE,JSON.stringify(merged));renderFollowup();renderCalendar();if(currentQuoteId){const q=merged.quotes.find(x=>x.id===currentQuoteId);if(q)restoreFields(q);else if(merged.quotes[0]){currentQuoteId=merged.quotes[0].id;restoreFields(merged.quotes[0]);}}else if(merged.quotes[0]){currentQuoteId=merged.quotes[0].id;restoreFields(merged.quotes[0]);}vdCloudBusy=false;await vdCloudPush(merged);}
-  else{vdCloudBusy=false;await vdCloudPush(local);}
-  document.getElementById('vdCloudAuth').hidden=true;document.getElementById('vdCloudLogged').hidden=false;document.getElementById('vdCloudEmail').textContent='Connecté : '+(vdCloudUser.email||'compte V Dépannage');
-  vdCloudStatus('Synchronisé. Utilise ce même compte sur ton iPhone.');
- }catch(e){console.error(e);vdCloudStatus('Erreur de lecture cloud : '+(e.message||'vérifie la configuration SQL.'));}
- finally{vdCloudBusy=false;}
-}
-async function vdCloudSignIn(){const email=document.getElementById('vdCloudEmailInput').value.trim(),password=document.getElementById('vdCloudPasswordInput').value;if(!email||!password){vdCloudStatus('Saisis ton e-mail et ton mot de passe.');return;}vdCloudStatus('Connexion…');const {data,error}=await vdCloud.auth.signInWithPassword({email,password});if(error){vdCloudStatus(error.message);return;}vdCloudUser=data.user;await vdCloudLoad();}
-async function vdCloudSignUp(){const email=document.getElementById('vdCloudEmailInput').value.trim(),password=document.getElementById('vdCloudPasswordInput').value;if(!email||password.length<8){vdCloudStatus('Saisis un e-mail et un mot de passe de 8 caractères minimum.');return;}vdCloudStatus('Création du compte…');const {data,error}=await vdCloud.auth.signUp({email,password});if(error){vdCloudStatus(error.message);return;}if(data.session){vdCloudUser=data.user;await vdCloudLoad();}else{vdCloudStatus('Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.');}}
-async function vdCloudSignOut(){await vdCloud.auth.signOut();vdCloudUser=null;document.getElementById('vdCloudAuth').hidden=false;document.getElementById('vdCloudLogged').hidden=true;vdCloudStatus('Déconnecté. Les données locales restent sur cet appareil.');}
-async function vdCloudSyncNow(){if(!vdCloudUser)return;await vdCloudPush(vdCloudLocalRead());}
-vdCloud.auth.getSession().then(async({data,error})=>{if(error){vdCloudStatus(error.message);return;}if(data.session){vdCloudUser=data.session.user;await vdCloudLoad();}});
-vdCloud.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){vdCloudUser=null;document.getElementById('vdCloudAuth').hidden=false;document.getElementById('vdCloudLogged').hidden=true;}});
-</script>
 </body>
 </html>

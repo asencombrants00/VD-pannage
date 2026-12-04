@@ -103,6 +103,18 @@
         <div class="vd-admin-actions"><button class="vd-admin-primary" id="admin-save-settings" type="button">Enregistrer l’apparence</button></div>
       </section>
 
+      <section class="vd-admin-card" id="vd-site-customization">
+        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Personnalisation du site</p><h2>Couleurs, animations et décorations</h2><p class="vd-admin-card-intro">Choisissez l’ambiance du site et visualisez immédiatement le résultat sur cet appareil.</p></div></div>
+        <div class="vd-admin-fields">
+          <div class="vd-admin-field"><label for="vd-theme-color">Couleur principale</label><input id="vd-theme-color" type="color" value="#ff6500" style="width:100%;height:48px;padding:4px"></div>
+          <div class="vd-admin-field"><label for="vd-theme-preset">Couleurs prédéfinies</label><select id="vd-theme-preset"><option value="#ff6500">Orange V Dépannage</option><option value="#e53935">Rouge</option><option value="#1976d2">Bleu</option><option value="#168a58">Vert</option><option value="#8e44ad">Violet</option><option value="#d4a017">Or</option><option value="#00a6a6">Turquoise</option></select></div>
+          <div class="vd-admin-field"><label for="vd-theme-motion">Animation des boutons</label><select id="vd-theme-motion"><option value="none">Aucune</option><option value="lift">Survol élégant (élévation)</option><option value="pulse">Pulsation</option><option value="shine">Lueur brillante</option><option value="bounce">Petit rebond</option><option value="glow">Halo lumineux</option><option value="tilt">Inclinaison légère</option></select></div>
+          <div class="vd-admin-field"><label for="vd-theme-season">Décoration saison</label><select id="vd-theme-season"><option value="none">Aucune décoration</option><option value="spring">Printemps 🌸</option><option value="summer">Été ☀️</option><option value="winter">Hiver ❄️</option><option value="christmas">Noël 🎄</option></select></div>
+        </div>
+        <div class="vd-admin-actions"><button class="vd-admin-secondary" id="vd-theme-season-toggle" type="button">Décoration saison</button><button class="vd-admin-primary" id="vd-theme-save" type="button">Enregistrer les personnalisations</button><button class="vd-admin-secondary" id="vd-theme-reset" type="button">Réinitialiser</button></div>
+        <p class="vd-admin-footnote" id="vd-theme-status" role="status">Les réglages sont conservés dans le navigateur de cet appareil.</p>
+      </section>
+
       <section class="vd-admin-card">
         <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Photos</p><h2>Galerie de réalisations</h2><p class="vd-admin-card-intro">Ajoutez des photos de réparations ou d’appareils. Elles apparaîtront dans la galerie de l’accueil si celle-ci est activée.</p></div></div>
         <form id="admin-gallery-form" class="vd-admin-fields vd-admin-gallery-form">
@@ -130,6 +142,22 @@
       });
     })();
   </script>
+<script id="vd-admin-appearance-controls">
+(function(){
+ const KEY='vd_site_appearance_v1',defaults={color:'#ff6500',motion:'lift',season:'none'};
+ const $=id=>document.getElementById(id); const color=$('vd-theme-color'),preset=$('vd-theme-preset'),motion=$('vd-theme-motion'),season=$('vd-theme-season'),status=$('vd-theme-status');
+ if(!color||!motion||!season)return;
+ let cfg={...defaults};try{cfg={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+ function apply(){document.documentElement.style.setProperty('--orange',cfg.color);document.documentElement.style.setProperty('--gold',cfg.color);document.documentElement.dataset.vdMotion=cfg.motion;}
+ function load(){color.value=cfg.color;motion.value=cfg.motion;season.value=cfg.season;apply();}
+ function read(){cfg={color:color.value,motion:motion.value,season:season.value};apply();}
+ color.addEventListener('input',()=>{read();});preset.addEventListener('change',()=>{color.value=preset.value;read();});motion.addEventListener('change',read);season.addEventListener('change',read);
+ $('vd-theme-save').addEventListener('click',()=>{read();try{localStorage.setItem(KEY,JSON.stringify(cfg));status.textContent='Personnalisation enregistrée sur cet appareil. Ouvre le site dans ce même navigateur pour voir le résultat.';}catch(e){status.textContent='Impossible d’enregistrer les réglages dans ce navigateur.';}});
+ $('vd-theme-season-toggle').addEventListener('click',()=>{season.focus();if(typeof season.showPicker==='function'){try{season.showPicker()}catch(e){}}});
+ $('vd-theme-reset').addEventListener('click',()=>{cfg={...defaults};load();try{localStorage.setItem(KEY,JSON.stringify(cfg));status.textContent='Réglages d’origine restaurés.';}catch(e){}});
+ load();
+})();
+</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/client-config.js"></script>
   <script src="js/admin.js"></script>
