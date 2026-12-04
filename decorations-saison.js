@@ -30,7 +30,7 @@
   const config={
     christmas:{title:'Joyeux Noël',banner:'christmas',people:'<span class="vd-xmas-person vd-xmas-person--left" aria-hidden="true">☃️</span><span class="vd-xmas-person vd-xmas-person--right" aria-hidden="true">⛄</span><span class="vd-snowball" aria-hidden="true">❄️</span><span class="vd-snowball vd-snowball--two" aria-hidden="true">❄️</span>',particles:['❄','❅','❆']},
     autumn:{title:'Très bel automne à vous, profitez bien des belles couleurs de la saison !',banner:'autumn',people:'<span class="vd-leaf" style="left:8%">🍂</span><span class="vd-leaf" style="left:35%">🍁</span><span class="vd-leaf" style="left:68%">🍂</span><span class="vd-leaf" style="left:88%">🍁</span>',particles:['🍂','🍁','🍃']},
-    summer:{title:'Passe un bel été, profite à fond du soleil et du repos !',banner:'summer',people:'<span class="vd-sun" aria-hidden="true"></span><span class="vd-wave" aria-hidden="true"></span><span class="vd-wave vd-wave--two" aria-hidden="true"></span>',particles:['✦','☀','✧']},
+    summer:{title:'Passez un bel été, profitez à fond du soleil et du repos !',banner:'summer',people:'<span class="vd-sun" aria-hidden="true"></span><span class="vd-wave" aria-hidden="true"></span><span class="vd-wave vd-wave--two" aria-hidden="true"></span>',particles:['✦','☀','✧']},
     spring:{title:'Bon printemps ! Profitez bien des beaux jours !',banner:'spring',people:'<span class="vd-flower" style="left:8%">🌷</span><span class="vd-flower" style="left:86%">🌼</span><span class="vd-flower" style="left:70%">🌸</span><span class="vd-butterfly" style="left:24%">🦋</span>',particles:['🌸','🌼','✿']}
   };
   const item=config[season]||config.spring;
