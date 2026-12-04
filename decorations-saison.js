@@ -23,7 +23,7 @@
   }
   const season=getSeason();
   const config={
-    christmas:{title:'Joyeux Noël 2026',sub:'Toute l’équipe V Dépannage vous souhaite de belles fêtes',banner:'christmas',people:'<span class="vd-xmas-person vd-xmas-person--left" aria-hidden="true">☃️</span><span class="vd-xmas-person vd-xmas-person--right" aria-hidden="true">⛄</span><span class="vd-snowball" aria-hidden="true">❄️</span><span class="vd-snowball vd-snowball--two" aria-hidden="true">❄️</span>',particles:['❄','❅','❆']},
+    christmas:{title:'Joyeux Noël 2026',sub:'V Dépannage vous souhaite',banner:'christmas',people:'<span class="vd-xmas-person vd-xmas-person--left" aria-hidden="true">☃️</span><span class="vd-xmas-person vd-xmas-person--right" aria-hidden="true">⛄</span><span class="vd-snowball" aria-hidden="true">❄️</span><span class="vd-snowball vd-snowball--two" aria-hidden="true">❄️</span>',particles:['❄','❅','❆']},
     autumn:{title:'Les couleurs de l’automne',sub:'V Dépannage — à vos côtés en toute saison',banner:'autumn',people:'<span class="vd-leaf" style="left:8%">🍂</span><span class="vd-leaf" style="left:35%">🍁</span><span class="vd-leaf" style="left:68%">🍂</span><span class="vd-leaf" style="left:88%">🍁</span>',particles:['🍂','🍁','🍃']},
     summer:{title:'Un été plein de soleil !',sub:'V Dépannage vous accompagne tout l’été',banner:'summer',people:'<span class="vd-sun" aria-hidden="true"></span><span class="vd-wave" aria-hidden="true"></span><span class="vd-wave vd-wave--two" aria-hidden="true"></span>',particles:['✦','☀','✧']},
     spring:{title:'Le printemps est arrivé !',sub:'Un nouveau souffle pour votre quotidien',banner:'spring',people:'<span class="vd-flower" style="left:8%">🌷</span><span class="vd-flower" style="left:86%">🌼</span><span class="vd-flower" style="left:70%">🌸</span><span class="vd-butterfly" style="left:24%">🦋</span>',particles:['🌸','🌼','✿']}
@@ -47,7 +47,7 @@
     p.style.setProperty('--duration',(9+Math.random()*12)+'s');
     p.style.setProperty('--delay',(-Math.random()*18)+'s');
     p.style.setProperty('--drift',(-45+Math.random()*90)+'px');
-    p.style.setProperty('--opacity',(0.25+Math.random()*0.45).toFixed(2));
+    p.style.setProperty('--opacity',(0.40+Math.random()*0.35).toFixed(2));
     layer.appendChild(p);
   }
   document.body.insertBefore(layer,banner.nextSibling);

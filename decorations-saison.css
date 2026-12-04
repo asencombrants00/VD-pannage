@@ -6,7 +6,7 @@ body>:not(.vd-season-layer):not(.vd-season-banner){position:relative;z-index:1}
 .vd-season-banner__subtitle{display:block;margin-top:5px;font:500 12px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
 .vd-season-banner__scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 /* Noël */
-.vd-season-banner--christmas{background:linear-gradient(110deg,#123b35,#1e6650 52%,#123b35)}
+.vd-season-banner--christmas{background:linear-gradient(110deg,#7f101b,#c51f32 52%,#7f101b)}
 .vd-xmas-person{position:absolute;bottom:7px;font-size:39px;line-height:1;filter:drop-shadow(0 2px 2px #0004);animation:vd-bob 1.8s ease-in-out infinite}
 .vd-xmas-person--left{left:5%;animation-delay:-.4s}.vd-xmas-person--right{right:5%;transform:scaleX(-1);animation-delay:-1s}
 .vd-snowball{position:absolute;left:17%;top:30px;font-size:17px;animation:vd-snowball 2.2s ease-in-out infinite}
@@ -30,10 +30,10 @@ body>:not(.vd-season-layer):not(.vd-season-banner){position:relative;z-index:1}
 .vd-butterfly{position:absolute;top:12px;font-size:23px;animation:vd-butterfly 6s ease-in-out infinite}
 /* Particules d'arrière-plan : jamais au-dessus du texte ou des commandes. */
 .vd-particle{position:absolute;top:-8vh;left:var(--x);font-size:var(--size);opacity:var(--opacity,.65);animation:vd-particle-fall var(--duration) linear var(--delay) infinite;will-change:transform}
-.vd-season-layer--christmas .vd-particle{color:#fff;text-shadow:0 1px 3px #789}
-.vd-season-layer--autumn .vd-particle{filter:drop-shadow(0 1px 1px #70401b55)}
-.vd-season-layer--summer .vd-particle{color:#fff6a8}
-.vd-season-layer--spring .vd-particle{filter:drop-shadow(0 1px 1px #426b3b55)}
+.vd-season-layer--christmas .vd-particle{color:#fff;text-shadow:0 1px 4px #52647a,0 0 7px #ffffffaa}
+.vd-season-layer--autumn .vd-particle{filter:drop-shadow(0 1px 2px #70401b99)}
+.vd-season-layer--summer .vd-particle{color:#fff6a8;text-shadow:0 1px 4px #8a641c99}
+.vd-season-layer--spring .vd-particle{filter:drop-shadow(0 1px 2px #426b3b99)}
 @keyframes vd-particle-fall{to{transform:translate3d(var(--drift),115vh,0) rotate(480deg)}}
 @keyframes vd-bob{50%{translate:0 -5px}}
 @keyframes vd-snowball{0%{transform:translate(0,0) scale(.8);opacity:0}15%{opacity:1}75%{transform:translate(66vw,22px) scale(1.05);opacity:1}100%{transform:translate(72vw,32px) scale(.5);opacity:0}}
