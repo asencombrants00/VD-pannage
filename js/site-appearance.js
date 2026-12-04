@@ -1,37 +1,26 @@
 (function(){
-  'use strict';
-  let cfg={};try{cfg=JSON.parse(localStorage.getItem('vd_site_appearance_v1')||'{}')}catch(e){}
-  const color=/^#[0-9a-f]{6}$/i.test(cfg.color||'')?cfg.color:'#ff5a00';
-  const root=document.documentElement;root.style.setProperty('--vd-primary',color);root.style.setProperty('--orange',color);
-  const style=document.createElement('style');style.id='vd-appearance-runtime-style';
-  style.textContent=`
-    :root{--vd-primary:${color};}
-    .vd-admin-primary,.vd-admin-secondary:hover,button.primary,.btn-primary,.cta-button{background-color:var(--vd-primary)!important;border-color:var(--vd-primary)!important}
-    a:hover, .accent, .highlight{color:var(--vd-primary)}
-    button,.button,.btn,[role=button]{animation:none}
-    body.vd-motion-soft button,body.vd-motion-soft .button,body.vd-motion-soft .btn{transition:transform .18s ease,box-shadow .18s ease}
-    body.vd-motion-soft button:hover,body.vd-motion-soft .button:hover,body.vd-motion-soft .btn:hover{transform:translateY(-1px)}
-    body.vd-motion-glow button:hover,body.vd-motion-glow .button:hover,body.vd-motion-glow .btn:hover{box-shadow:0 0 14px color-mix(in srgb,var(--vd-primary),transparent 35%)}
-    @keyframes vdPulse{50%{transform:scale(1.035)}}
-    @keyframes vdFloat{50%{transform:translateY(-3px)}}
-    @keyframes vdBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
-    body.vd-motion-pulse button:hover,body.vd-motion-pulse .button:hover,body.vd-motion-pulse .btn:hover{animation:vdPulse .7s ease-in-out infinite}
-    body.vd-motion-float button:hover,body.vd-motion-float .button:hover,body.vd-motion-float .btn:hover{animation:vdFloat .8s ease-in-out infinite}
-    body.vd-motion-bounce button:hover,body.vd-motion-bounce .button:hover,body.vd-motion-bounce .btn:hover{animation:vdBounce .55s ease}
-    .vd-season-decoration{position:fixed;z-index:9998;pointer-events:none;inset:0;overflow:hidden;font-size:24px;line-height:1;opacity:.72}
-    .vd-season-decoration span{position:absolute;top:8px}.vd-season-decoration span:first-child{left:10px}.vd-season-decoration span:last-child{right:10px}
-    body.vd-season-spring .vd-season-decoration:before{content:'✿';position:absolute;left:12px;top:48px;color:#e879b9}
-    body.vd-season-summer .vd-season-decoration:before{content:'☀';position:absolute;right:14px;top:48px;color:#f5b82e}
-    body.vd-season-winter .vd-season-decoration:before{content:'❄';position:absolute;left:14px;top:48px;color:#79c9ee}
-    body.vd-season-christmas .vd-season-decoration:before{content:'✦';position:absolute;right:14px;top:48px;color:#d82e37}
-    @media(prefers-reduced-motion:reduce){body [class*=vd-motion-] button{animation:none!important;transition:none!important}}
-  `;
+  const KEY='vd_site_appearance_v1';
+  let cfg={};try{cfg=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  const color=/^#[0-9a-f]{6}$/i.test(cfg.color||'')?cfg.color:'#ff6500';
+  const gold=color;
+  const style=document.createElement('style');
+  style.textContent=`:root{--orange:${color}!important;--gold:${gold}!important}
+  body.vd-motion-soft button,body.vd-motion-soft .primary-button,body.vd-motion-soft .header-contact{animation:vdPulse 3s ease-in-out infinite}
+  body.vd-motion-glow button,body.vd-motion-glow .primary-button,body.vd-motion-glow .header-contact{animation:vdGlow 2.8s ease-in-out infinite}
+  body.vd-motion-bounce button,body.vd-motion-bounce .primary-button,body.vd-motion-bounce .header-contact{animation:vdBounce 2.4s ease-in-out infinite}
+  body.vd-motion-shine button,body.vd-motion-shine .primary-button,body.vd-motion-shine .header-contact{background-image:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.25) 45%,transparent 60%);background-size:220% 100%;animation:vdShine 3.2s linear infinite}
+  body.vd-motion-float button,body.vd-motion-float .primary-button,body.vd-motion-float .header-contact{animation:vdFloat 3s ease-in-out infinite}
+  @keyframes vdPulse{50%{filter:brightness(1.13);transform:scale(1.015)}}
+  @keyframes vdGlow{50%{filter:drop-shadow(0 0 7px ${color})}}
+  @keyframes vdBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes vdShine{to{background-position:-220% 0}}
+  @keyframes vdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  .vd-season-decoration{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;font-size:clamp(18px,2.4vw,30px);opacity:.28}
+  .vd-season-decoration span{position:absolute;filter:drop-shadow(0 2px 3px #0005)}
+  @media(prefers-reduced-motion:no-preference){.vd-season-decoration span{animation:vdSeasonDrift 9s ease-in-out infinite alternate}.vd-season-decoration span:nth-child(even){animation-delay:-4s}}
+  @keyframes vdSeasonDrift{to{transform:translateY(12px) rotate(12deg)}}`;
   document.head.appendChild(style);
-  if(cfg.motion&&cfg.motion!=='none')document.body.classList.add('vd-motion-'+cfg.motion);
-  if(cfg.season&&cfg.season!=='none'){
-    document.body.classList.add('vd-season-'+cfg.season);
-    const deco=document.createElement('div');deco.className='vd-season-decoration';deco.setAttribute('aria-hidden','true');
-    const pair=cfg.season==='christmas'?['❄','🎄']:cfg.season==='winter'?['❄','❅']:cfg.season==='summer'?['☀','✦']:['✿','❀'];
-    pair.forEach(v=>{const el=document.createElement('span');el.textContent=v;deco.appendChild(el)});document.body.appendChild(deco);
-  }
+  document.body.classList.add('vd-motion-'+(['none','soft','glow','bounce','shine','float'].includes(cfg.motion)?cfg.motion:'none'));
+  const deco={spring:['🌸','🌼','🌷','🍃','🌺'],summer:['☀️','🌻','🍋','🌴','✨'],winter:['❄️','❄️','❄️','✨','🌨️'],christmas:['🎄','🎁','⭐','❄️','🔔']};
+  if(deco[cfg.season]){const layer=document.createElement('div');layer.className='vd-season-decoration';layer.setAttribute('aria-hidden','true');deco[cfg.season].forEach((symbol,i)=>{const el=document.createElement('span');el.textContent=symbol;el.style.left=(i*21+4)+'%';el.style.top=(i%2===0?2:82)+'%';layer.appendChild(el)});document.body.appendChild(layer);}
 })();

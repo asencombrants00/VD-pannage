@@ -71,7 +71,7 @@ td input:focus{background:#fff8f3}
 @media print{
  body{background:#fff}
  .toolbar,.line-actions,.hint{display:none!important}
- .sheet{margin:0;width:210mm;height:297mm;min-height:297mm;box-shadow:none;page-break-after:avoid}
+ .sheet{margin:0;width:210mm;height:297mm;min-height:297mm;max-height:297mm;overflow:hidden;box-shadow:none;page-break-after:avoid;page-break-inside:avoid}
  input,textarea,select{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .field input,.dates input,td input,.totalrow input{border-color:transparent!important}
  .panel,.dates,.totalrow,td,thead,.panel-title,.footer,.header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -124,9 +124,8 @@ td textarea.grow-field:focus{background:#fff8f3}
 .pdf-export-clone td{height:auto!important;vertical-align:top;}
 
 /* Export PDF fiable par impression native : seuls les éléments du devis sont imprimés. */
-@page { size: A4 portrait; margin: 5mm; }
 @media print {
-  html, body { background:#fff !important; margin:0 !important; }
+  html, body { background:#fff !important; }
   #followupView, #calendarView, #appointmentModal,
   .workspace, .toolbar, .line-actions, .hint, .widget-open-button {
     display:none !important;
@@ -135,17 +134,51 @@ td textarea.grow-field:focus{background:#fff8f3}
     display:flex !important;
     position:static !important;
     transform:none !important;
-    width:200mm !important;
-    height:287mm !important;
-    max-height:287mm !important;
+    width:210mm !important;
+    height:auto !important;
     min-height:0 !important;
-    zoom:0.90 !important;
-    margin:0 auto !important;
+    zoom:0.94 !important;
+    margin:0 0 0 6.3mm !important;
     box-shadow:none !important;
-    overflow:hidden !important;
-    page-break-after:avoid !important;
+    overflow:visible !important;
+    page-break-after:auto !important;
   }
 }
+</style>
+
+<style>
+
+/* Contrôles repliables et identité V Dépannage */
+.toolbar{display:block;padding:8px 14px}
+.toolbar-topline{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;min-height:34px}
+.brand-mark{display:flex;align-items:center;gap:9px;color:#fff;font-size:12px;letter-spacing:1.2px}
+.brand-mark span{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--orange);color:#fff;font-size:21px;font-weight:900;line-height:1}
+.fold-toggle{display:inline-grid;place-items:center;border:2px solid var(--orange)!important;background:#172027!important;color:var(--orange)!important;border-radius:50%!important;width:34px;height:34px;padding:0!important;font-size:22px;line-height:1;font-weight:900;cursor:pointer}
+.toolbar-content{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0 3px}
+#mainToolbar.toolbar-collapsed .toolbar-content{display:none}
+#mainToolbar.toolbar-collapsed{padding-bottom:8px}
+@media(max-width:850px){
+ body{overflow-x:hidden}
+ .sheet{width:calc(100vw - 16px)!important;min-height:0;margin:8px auto!important;padding:0 3mm!important;transform:none!important;overflow:hidden}
+ .toolbar{position:sticky;top:0;padding:7px 8px}
+ .toolbar-content{gap:6px}
+ .toolbar-content button{padding:8px 9px;font-size:11px}
+ .topline{flex-wrap:wrap;gap:8px}
+ .dates{max-width:100%}
+ .panel{max-width:100%}
+ .sheet table{width:100%;table-layout:fixed}
+ .sheet td,.sheet th{overflow-wrap:anywhere;word-break:break-word}
+ .sheet input,.sheet textarea{max-width:100%;min-width:0}
+}
+@media(max-width:520px){
+ .sheet{font-size:9px!important}
+ .toolbar-content .hint{width:100%;text-align:center}
+ .brand-mark{font-size:10px}
+ .workspace{max-width:calc(100vw - 12px);overflow:hidden}
+ .calendar-grid{gap:2px}
+ .calendar-cell{min-width:0;overflow:hidden}
+}
+
 </style>
 
 </head>
@@ -156,11 +189,13 @@ td textarea.grow-field:focus{background:#fff8f3}
     <button type="button" class="fold-toggle" id="toolbarFoldButton" aria-expanded="true" aria-label="Replier la barre d’outils" onclick="toggleToolbar()">⌃</button>
   </div>
   <div class="toolbar-content" id="toolbarContent">
-    <button class="secondary" onclick="showWorkspace('quote')">Créer / Modifier un devis</button>
+    <button class="secondary" onclick="showWorkspace('followup')">Créer / Modifier un devis</button>
     <button class="secondary" onclick="downloadPDF()">Exporter le PDF</button>
-    <button class="secondary" onclick="newQuote()">Nouveau Devis</button>
+    <button class="secondary" onclick="newQuote();showWorkspace('quote')">Nouveau Devis</button>
+    <span class="hint">Remplis les champs directement sur la fiche. Le PDF reprend la mise en page.</span>
   </div>
 </div>
+<button type="button" class="vd-save-quote" onclick="saveQuote()">Enregistrer le devis</button>
 <main class="sheet">
 <div class="header"></div>
 <section class="topline">
@@ -273,6 +308,7 @@ td textarea.grow-field:focus{background:#fff8f3}
 <div class="modal-actions"><button onclick="cancelAppointment()">Annuler</button><button class="primary" onclick="confirmAppointment()">Valider le rendez-vous</button></div>
 </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 function downloadPDF(){
   const sheet = document.querySelector('.sheet');
@@ -344,13 +380,13 @@ function newQuote(){
 </script>
 <script>
 function toggleToolbar(){const el=document.getElementById('mainToolbar');const btn=document.getElementById('toolbarFoldButton');const folded=el.classList.toggle('toolbar-collapsed');btn.textContent=folded?'⌄':'⌃';btn.setAttribute('aria-expanded',String(!folded));btn.setAttribute('aria-label',folded?'Déplier la barre d’outils':'Replier la barre d’outils');try{localStorage.setItem('vdep_toolbar_collapsed',folded?'1':'0')}catch{}}
-catch{}}
+
 (function restoreFoldStates(){try{if(localStorage.getItem('vdep_toolbar_collapsed')==='1'){document.getElementById('mainToolbar')?.classList.add('toolbar-collapsed');const b=document.getElementById('toolbarFoldButton');if(b){b.textContent='⌄';b.setAttribute('aria-expanded','false')}}}catch{}})();
 // Gestion V Dépannage : stockage local automatique + suivi + calendrier.
 const VD_STORE='vd_devis_workspace_v2';
 let currentQuoteId=null, pendingAppointmentId=null, standaloneAppointmentId=null, appointmentMode='quote';
 let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), selectedCalendarDate='';
-const STATUSES=['Nouveau devis','En attente','En cours d’intervention','Terminé'];
+const STATUSES=['Nouveau Devis','En attente','En cours d’intervention','Terminé'];
 const money=n=>(Number(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 function readStore(){try{const s=JSON.parse(localStorage.getItem(VD_STORE))||{};if(!Array.isArray(s.quotes))s.quotes=[];if(!Array.isArray(s.appointments))s.appointments=[];return s}catch{return {quotes:[],appointments:[]}}}
 function writeStore(data){localStorage.setItem(VD_STORE,JSON.stringify(data));}
@@ -400,7 +436,7 @@ function saveQuote(silent=false){
  if(!d.client.name.trim()){if(!silent)alert('Renseigne au minimum le nom du client avant d’enregistrer le devis pour l’ajouter au suivi client.');return false;}
  const store=readStore();
  let q=store.quotes.find(x=>x.id===currentQuoteId);
- if(!q){q={id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),status:'Nouveau devis',appointment:null,createdAt:new Date().toISOString()};store.quotes.unshift(q);currentQuoteId=q.id;}
+ if(!q){q={id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),status:'Nouveau Devis',appointment:null,createdAt:new Date().toISOString()};store.quotes.unshift(q);currentQuoteId=q.id;}
  Object.assign(q,d,{savedAt:new Date().toISOString()});
  writeStore(store);renderFollowup();renderCalendar();
  if(!silent)alert('Devis enregistré : il est maintenant visible dans le suivi client.');
@@ -471,5 +507,6 @@ window.addEventListener('storage',e=>{if(e.key===VD_STORE){renderFollowup();rend
  }
 })();
 </script>
+
 </body>
 </html>
