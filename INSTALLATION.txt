@@ -1,0 +1,11 @@
+PATCH CIBLÉ V DÉPANNAGE
+
+Fichiers à remplacer / ajouter sur le site :
+- administration.html
+- devis-en-ligne.html
+- index.html, contact.html, services.html, engagement.html, espace-client.html, client-dashboard.html, merci.html (ajout d’un seul script defer dans le head)
+- ajouter le dossier js/site-appearance.js
+
+Toutes les autres pages, styles, images, menus, textes et contenus sont laissés tels quels. Le devis en ligne est construit depuis le modèle fourni « Site Devis.html », sans panneau ni code de synchronisation cloud. La barre principale conserve uniquement les trois actions demandées.
+
+IMPORTANT : les fichiers js/client-config.js, js/admin.js et css/admin-tools.css ne figuraient pas dans les fichiers fournis. Le réglage d’apparence de cette livraison est donc enregistré dans le stockage local du navigateur (même navigateur/appareil), pas dans une base serveur partagée. Pour publier les choix à tous les visiteurs et synchroniser les réglages entre appareils, il faudra rétablir les vrais fichiers/configurations serveur manquants. Aucun identifiant Supabase n’a été inventé.

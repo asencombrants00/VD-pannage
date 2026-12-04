@@ -4,7 +4,8 @@
 <meta name="description" content="Demandez un diagnostic à V Dépannage pour votre gros ou petit électroménager à Saint-Maurice-l’Exil et alentours.">
 <meta name="theme-color" content="#090909"><title>Demander un diagnostic | V Dépannage</title><link rel="canonical" href="https://vdepannage.fr/contact.html">
 <link rel="icon" href="favicon/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/styles.css"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/styles.css">  <script src="js/site-appearance.js" defer></script>
+</head><body>
 <div class="announcement"><span class="announcement-dot"></span> Demande de diagnostic · V Dépannage</div>
 <header class="site-header"><div class="header-inner"><a class="header-logo" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav"><a class="nav-link" href="index.html">Accueil</a><a class="nav-link" href="services.html">Nos services</a><a class="nav-link" href="index.html#tarifs">Tarifs</a><a class="nav-link" href="index.html#avis">Avis clients</a><a class="nav-link" href="engagement.html">Notre engagement</a><a class="nav-link active" href="contact.html" aria-current="page">Contact</a><a class="nav-link mobile-client-link" href="espace-client.html">Espace client</a></nav><div class="header-actions"><a class="header-client" href="espace-client.html">Espace client</a><a class="header-call" href="tel:+33784730525"><span class="call-icon">☎</span><span>07 84 73 05 25</span></a></div></div></header>
 <main><section class="page-title"><p class="eyebrow"><span></span> Parlons de votre appareil</p><h1>Demander un <em>diagnostic.</em></h1><p>Décrivez votre appareil et la panne. Le montant du diagnostic est affiché avant l’envoi de la demande, puis un devis séparé vous sera présenté pour la réparation.</p></section>
@@ -24,45 +25,4 @@
 <button class="btn btn-full" type="submit">Envoyer ma demande <span>→</span></button>
 </form></section></div></section></main>
 <footer class="site-footer"><div class="footer-inner"><a class="footer-logo" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"></a><p>Réparation de gros électroménager à domicile et petit électroménager en atelier.</p><p class="footer-location">Saint-Maurice-l’Exil (38550) · Environ 25 km alentour</p><div class="footer-links"><a href="index.html">Accueil</a><a href="services.html">Nos services</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a><a href="espace-client.html">Espace client</a></div><div class="footer-contact"><a href="tel:+33784730525">07 84 73 05 25</a><a href="mailto:v.depannage@protonmail.com">v.depannage@protonmail.com</a></div><small>© <span data-current-year></span> V Dépannage — Tous droits réservés.</small></div></footer>
-<script src="js/script.js"></script><script src="js/site-refresh.js"></script><script id="vd-site-appearance-runtime">
-(function(){
- const KEY='vd_site_appearance_v1';
- const defaults={color:'#ff6500',motion:'lift',season:'none'};
- let cfg={...defaults};
- try{cfg={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
- const root=document.documentElement;
- function hexToRgb(hex){const h=(hex||'').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '255,101,0';return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(',')}
- root.style.setProperty('--orange',cfg.color);
- root.style.setProperty('--gold',cfg.color);
- root.style.setProperty('--vd-accent-rgb',hexToRgb(cfg.color));
- root.dataset.vdMotion=cfg.motion||'none';
- document.querySelectorAll('#vd-season-decor').forEach(x=>x.remove());
- if(cfg.season&&cfg.season!=='none'){
-   const decor=document.createElement('div');decor.id='vd-season-decor';decor.setAttribute('aria-hidden','true');
-   const sets={spring:['🌸','🌷','🦋','🌼'],summer:['☀️','🌻','🍃','🌺'],winter:['❄️','❄️','✨','❄️'],christmas:['🎄','⭐','🎁','❄️']};
-   const items=sets[cfg.season]||[];
-   decor.innerHTML=items.map((s,i)=>'<span class="vd-season-item vd-season-'+i+'">'+s+'</span>').join('');
-   document.body.appendChild(decor);
- }
-})();
-</script>
-<style id="vd-site-appearance-styles">
-:root{--vd-accent-rgb:255,101,0}
-#vd-season-decor{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
-.vd-season-item{position:absolute;font-size:clamp(22px,3vw,38px);opacity:.78;filter:drop-shadow(0 2px 4px #0005);animation:vd-season-float 7s ease-in-out infinite}
-.vd-season-0{top:12%;left:2%}.vd-season-1{top:34%;right:2%;animation-delay:-2s}.vd-season-2{bottom:18%;left:3%;animation-delay:-4s}.vd-season-3{bottom:10%;right:3%;animation-delay:-1s}
-@keyframes vd-season-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
-:root[data-vd-motion="lift"] button:not(.calendar-cell),:root[data-vd-motion="lift"] .btn,:root[data-vd-motion="lift"] .primary-button{transition:transform .2s ease,box-shadow .2s ease}
-:root[data-vd-motion="lift"] button:hover,:root[data-vd-motion="lift"] .btn:hover,:root[data-vd-motion="lift"] .primary-button:hover{transform:translateY(-3px);box-shadow:0 7px 20px rgba(var(--vd-accent-rgb),.28)}
-:root[data-vd-motion="pulse"] button:hover,:root[data-vd-motion="pulse"] .btn:hover,:root[data-vd-motion="pulse"] .primary-button:hover{animation:vd-pulse .65s ease-in-out}
-@keyframes vd-pulse{50%{transform:scale(1.06)}}
-:root[data-vd-motion="shine"] button,:root[data-vd-motion="shine"] .btn,:root[data-vd-motion="shine"] .primary-button{position:relative;overflow:hidden}
-:root[data-vd-motion="shine"] button:hover,:root[data-vd-motion="shine"] .btn:hover,:root[data-vd-motion="shine"] .primary-button:hover{filter:brightness(1.2);box-shadow:0 0 18px rgba(var(--vd-accent-rgb),.5)}
-:root[data-vd-motion="bounce"] button:hover,:root[data-vd-motion="bounce"] .btn:hover,:root[data-vd-motion="bounce"] .primary-button:hover{animation:vd-bounce .55s ease}
-@keyframes vd-bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-7px)}65%{transform:translateY(-2px)}}
-:root[data-vd-motion="glow"] button:hover,:root[data-vd-motion="glow"] .btn:hover,:root[data-vd-motion="glow"] .primary-button:hover{box-shadow:0 0 7px rgba(var(--vd-accent-rgb),.65),0 0 22px rgba(var(--vd-accent-rgb),.42)}
-:root[data-vd-motion="tilt"] button:hover,:root[data-vd-motion="tilt"] .btn:hover,:root[data-vd-motion="tilt"] .primary-button:hover{transform:translateY(-2px) rotate(-1deg)}
-:root[data-vd-motion="none"] button,:root[data-vd-motion="none"] .btn,:root[data-vd-motion="none"] .primary-button{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.vd-season-item{animation:none!important}}
-</style>
-</body></html>
+<script src="js/script.js"></script><script src="js/site-refresh.js"></script></body></html>

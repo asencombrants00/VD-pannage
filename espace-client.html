@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/admin-tools.css">
+  <script src="js/site-appearance.js" defer></script>
 </head>
 <body class="client-auth-page">
 <div class="announcement"><span class="announcement-dot"></span> Votre espace personnel V Dépannage</div>
@@ -54,45 +55,4 @@
 <script src="js/site-refresh.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/client-config.js"></script><script src="js/client-auth.js"></script>
-<script id="vd-site-appearance-runtime">
-(function(){
- const KEY='vd_site_appearance_v1';
- const defaults={color:'#ff6500',motion:'lift',season:'none'};
- let cfg={...defaults};
- try{cfg={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
- const root=document.documentElement;
- function hexToRgb(hex){const h=(hex||'').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '255,101,0';return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(',')}
- root.style.setProperty('--orange',cfg.color);
- root.style.setProperty('--gold',cfg.color);
- root.style.setProperty('--vd-accent-rgb',hexToRgb(cfg.color));
- root.dataset.vdMotion=cfg.motion||'none';
- document.querySelectorAll('#vd-season-decor').forEach(x=>x.remove());
- if(cfg.season&&cfg.season!=='none'){
-   const decor=document.createElement('div');decor.id='vd-season-decor';decor.setAttribute('aria-hidden','true');
-   const sets={spring:['🌸','🌷','🦋','🌼'],summer:['☀️','🌻','🍃','🌺'],winter:['❄️','❄️','✨','❄️'],christmas:['🎄','⭐','🎁','❄️']};
-   const items=sets[cfg.season]||[];
-   decor.innerHTML=items.map((s,i)=>'<span class="vd-season-item vd-season-'+i+'">'+s+'</span>').join('');
-   document.body.appendChild(decor);
- }
-})();
-</script>
-<style id="vd-site-appearance-styles">
-:root{--vd-accent-rgb:255,101,0}
-#vd-season-decor{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
-.vd-season-item{position:absolute;font-size:clamp(22px,3vw,38px);opacity:.78;filter:drop-shadow(0 2px 4px #0005);animation:vd-season-float 7s ease-in-out infinite}
-.vd-season-0{top:12%;left:2%}.vd-season-1{top:34%;right:2%;animation-delay:-2s}.vd-season-2{bottom:18%;left:3%;animation-delay:-4s}.vd-season-3{bottom:10%;right:3%;animation-delay:-1s}
-@keyframes vd-season-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
-:root[data-vd-motion="lift"] button:not(.calendar-cell),:root[data-vd-motion="lift"] .btn,:root[data-vd-motion="lift"] .primary-button{transition:transform .2s ease,box-shadow .2s ease}
-:root[data-vd-motion="lift"] button:hover,:root[data-vd-motion="lift"] .btn:hover,:root[data-vd-motion="lift"] .primary-button:hover{transform:translateY(-3px);box-shadow:0 7px 20px rgba(var(--vd-accent-rgb),.28)}
-:root[data-vd-motion="pulse"] button:hover,:root[data-vd-motion="pulse"] .btn:hover,:root[data-vd-motion="pulse"] .primary-button:hover{animation:vd-pulse .65s ease-in-out}
-@keyframes vd-pulse{50%{transform:scale(1.06)}}
-:root[data-vd-motion="shine"] button,:root[data-vd-motion="shine"] .btn,:root[data-vd-motion="shine"] .primary-button{position:relative;overflow:hidden}
-:root[data-vd-motion="shine"] button:hover,:root[data-vd-motion="shine"] .btn:hover,:root[data-vd-motion="shine"] .primary-button:hover{filter:brightness(1.2);box-shadow:0 0 18px rgba(var(--vd-accent-rgb),.5)}
-:root[data-vd-motion="bounce"] button:hover,:root[data-vd-motion="bounce"] .btn:hover,:root[data-vd-motion="bounce"] .primary-button:hover{animation:vd-bounce .55s ease}
-@keyframes vd-bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-7px)}65%{transform:translateY(-2px)}}
-:root[data-vd-motion="glow"] button:hover,:root[data-vd-motion="glow"] .btn:hover,:root[data-vd-motion="glow"] .primary-button:hover{box-shadow:0 0 7px rgba(var(--vd-accent-rgb),.65),0 0 22px rgba(var(--vd-accent-rgb),.42)}
-:root[data-vd-motion="tilt"] button:hover,:root[data-vd-motion="tilt"] .btn:hover,:root[data-vd-motion="tilt"] .primary-button:hover{transform:translateY(-2px) rotate(-1deg)}
-:root[data-vd-motion="none"] button,:root[data-vd-motion="none"] .btn,:root[data-vd-motion="none"] .primary-button{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.vd-season-item{animation:none!important}}
-</style>
 </body></html>

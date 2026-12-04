@@ -12,11 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin-tools.css">
-<style>
-.vd-admin-quote-frame-wrap{width:100%;height:min(1100px,78vh);min-height:650px;overflow:hidden;border:1px solid #343434;border-radius:12px;background:#090909}
-#admin-quote-frame{display:block;width:100%;height:100%;border:0;background:#090909}
-@media(max-width:700px){.vd-admin-quote-frame-wrap{height:82vh;min-height:620px}}
-</style>
 </head>
 <body class="vd-admin-page">
   <header class="vd-admin-topbar">
@@ -58,18 +53,9 @@
         <button class="vd-admin-secondary" id="admin-signout" type="button">Déconnexion</button>
       </div>
       <div class="vd-admin-notice" id="admin-dashboard-status" role="status" aria-live="polite">Chargement du contenu du site…</div>
-      <section class="vd-admin-card" id="admin-quote-card">
-        <div class="vd-admin-card-head">
-          <div><p class="vd-admin-kicker">Gestion commerciale</p><h2>Devis en ligne</h2>
-          <p class="vd-admin-card-intro">Créez, modifiez et exportez vos devis directement depuis cette page d’administration.</p></div>
-        </div>
-        <div class="vd-admin-actions">
-          <button class="vd-admin-primary" id="admin-open-quote" type="button" aria-expanded="true">Afficher / masquer le devis</button>
-        </div>
-        <div class="vd-admin-quote-frame-wrap" id="admin-quote-frame-wrap">
-          <iframe id="admin-quote-frame" title="Outil de création de devis" src="devis-en-ligne.html" loading="lazy"></iframe>
-        </div>
-      </section>
+      <div style="margin:18px 0 24px;">
+        <iframe src="devis-en-ligne.html" title="Devis en ligne" loading="lazy" style="display:block;width:100%;height:900px;border:1px solid #333;border-radius:10px;background:#fff;"></iframe>
+      </div>
 
       <form id="admin-content-form" class="vd-admin-card">
         <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Contenu</p><h2>Textes du site</h2></div></div>
@@ -95,24 +81,14 @@
       </form>
 
       <section class="vd-admin-card">
-        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Apparence</p><h2>Animations et sections</h2></div></div>
+        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Apparence</p><h2>Apparence du site</h2></div></div>
         <div class="vd-admin-fields">
-          <div class="vd-admin-field"><label for="admin-motion">Animations du site</label><select id="admin-motion"><option value="none">Désactivées</option><option value="soft">Discrètes</option><option value="glow">Discrètes avec lueurs orange</option></select></div>
+          <div class="vd-admin-field"><label for="admin-primary-color">Couleur principale</label><select id="admin-primary-color"><option value="#ff5a00">Orange</option><option value="#e53935">Rouge</option><option value="#1976d2">Bleu</option><option value="#2e7d32">Vert</option><option value="#7b1fa2">Violet</option><option value="#d4a017">Doré</option></select></div>
+          <div class="vd-admin-field"><label for="admin-season">Décoration saison</label><select id="admin-season"><option value="none">Aucune</option><option value="spring">Printemps</option><option value="summer">Été</option><option value="winter">Hiver</option><option value="christmas">Noël</option></select></div>
+          <div class="vd-admin-field"><label for="admin-motion">Animation des boutons</label><select id="admin-motion"><option value="none">Aucune</option><option value="soft">Discrète</option><option value="glow">Lueur</option><option value="pulse">Pulsation</option><option value="float">Flottement</option><option value="bounce">Rebond</option></select></div>
           <label class="vd-admin-toggle"><input id="admin-gallery-enabled" type="checkbox"><span class="vd-admin-toggle-ui"></span><span><strong>Afficher la galerie sur l’accueil</strong><small>La galerie s’affiche dès qu’elle contient au moins une photo publiée.</small></span></label>
         </div>
         <div class="vd-admin-actions"><button class="vd-admin-primary" id="admin-save-settings" type="button">Enregistrer l’apparence</button></div>
-      </section>
-
-      <section class="vd-admin-card" id="vd-site-customization">
-        <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Personnalisation du site</p><h2>Couleurs, animations et décorations</h2><p class="vd-admin-card-intro">Choisissez l’ambiance du site et visualisez immédiatement le résultat sur cet appareil.</p></div></div>
-        <div class="vd-admin-fields">
-          <div class="vd-admin-field"><label for="vd-theme-color">Couleur principale</label><input id="vd-theme-color" type="color" value="#ff6500" style="width:100%;height:48px;padding:4px"></div>
-          <div class="vd-admin-field"><label for="vd-theme-preset">Couleurs prédéfinies</label><select id="vd-theme-preset"><option value="#ff6500">Orange V Dépannage</option><option value="#e53935">Rouge</option><option value="#1976d2">Bleu</option><option value="#168a58">Vert</option><option value="#8e44ad">Violet</option><option value="#d4a017">Or</option><option value="#00a6a6">Turquoise</option></select></div>
-          <div class="vd-admin-field"><label for="vd-theme-motion">Animation des boutons</label><select id="vd-theme-motion"><option value="none">Aucune</option><option value="lift">Survol élégant (élévation)</option><option value="pulse">Pulsation</option><option value="shine">Lueur brillante</option><option value="bounce">Petit rebond</option><option value="glow">Halo lumineux</option><option value="tilt">Inclinaison légère</option></select></div>
-          <div class="vd-admin-field"><label for="vd-theme-season">Décoration saison</label><select id="vd-theme-season"><option value="none">Aucune décoration</option><option value="spring">Printemps 🌸</option><option value="summer">Été ☀️</option><option value="winter">Hiver ❄️</option><option value="christmas">Noël 🎄</option></select></div>
-        </div>
-        <div class="vd-admin-actions"><button class="vd-admin-secondary" id="vd-theme-season-toggle" type="button">Décoration saison</button><button class="vd-admin-primary" id="vd-theme-save" type="button">Enregistrer les personnalisations</button><button class="vd-admin-secondary" id="vd-theme-reset" type="button">Réinitialiser</button></div>
-        <p class="vd-admin-footnote" id="vd-theme-status" role="status">Les réglages sont conservés dans le navigateur de cet appareil.</p>
       </section>
 
       <section class="vd-admin-card">
@@ -129,37 +105,22 @@
     </section>
   </main>
 
-  <script>
-    (() => {
-      const button = document.getElementById('admin-open-quote');
-      const wrap = document.getElementById('admin-quote-frame-wrap');
-      if (!button || !wrap) return;
-      button.addEventListener('click', () => {
-        const hidden = wrap.hidden;
-        wrap.hidden = !hidden;
-        button.setAttribute('aria-expanded', String(hidden));
-        if (hidden) document.getElementById('admin-quote-frame').contentWindow.location.reload();
-      });
-    })();
-  </script>
-<script id="vd-admin-appearance-controls">
-(function(){
- const KEY='vd_site_appearance_v1',defaults={color:'#ff6500',motion:'lift',season:'none'};
- const $=id=>document.getElementById(id); const color=$('vd-theme-color'),preset=$('vd-theme-preset'),motion=$('vd-theme-motion'),season=$('vd-theme-season'),status=$('vd-theme-status');
- if(!color||!motion||!season)return;
- let cfg={...defaults};try{cfg={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
- function apply(){document.documentElement.style.setProperty('--orange',cfg.color);document.documentElement.style.setProperty('--gold',cfg.color);document.documentElement.dataset.vdMotion=cfg.motion;}
- function load(){color.value=cfg.color;motion.value=cfg.motion;season.value=cfg.season;apply();}
- function read(){cfg={color:color.value,motion:motion.value,season:season.value};apply();}
- color.addEventListener('input',()=>{read();});preset.addEventListener('change',()=>{color.value=preset.value;read();});motion.addEventListener('change',read);season.addEventListener('change',read);
- $('vd-theme-save').addEventListener('click',()=>{read();try{localStorage.setItem(KEY,JSON.stringify(cfg));status.textContent='Personnalisation enregistrée sur cet appareil. Ouvre le site dans ce même navigateur pour voir le résultat.';}catch(e){status.textContent='Impossible d’enregistrer les réglages dans ce navigateur.';}});
- $('vd-theme-season-toggle').addEventListener('click',()=>{season.focus();if(typeof season.showPicker==='function'){try{season.showPicker()}catch(e){}}});
- $('vd-theme-reset').addEventListener('click',()=>{cfg={...defaults};load();try{localStorage.setItem(KEY,JSON.stringify(cfg));status.textContent='Réglages d’origine restaurés.';}catch(e){}});
- load();
-})();
-</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/client-config.js"></script>
   <script src="js/admin.js"></script>
+
+  <script>
+  (function(){
+    const KEY='vd_site_appearance_v1';
+    const defaults={color:'#ff5a00',motion:'none',season:'none'};
+    const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return defaults}};
+    const controls={color:document.getElementById('admin-primary-color'),motion:document.getElementById('admin-motion'),season:document.getElementById('admin-season')};
+    function load(){const v=read();if(controls.color)controls.color.value=v.color;if(controls.motion)controls.motion.value=v.motion;if(controls.season)controls.season.value=v.season;}
+    function save(){const v={color:controls.color?.value||defaults.color,motion:controls.motion?.value||'none',season:controls.season?.value||'none'};localStorage.setItem(KEY,JSON.stringify(v));const status=document.getElementById('admin-dashboard-status');if(status)status.textContent='Apparence enregistrée sur cet appareil. Pour la rendre identique pour tous les visiteurs, la configuration serveur du site doit être rétablie.';}
+    load();
+    document.getElementById('admin-save-settings')?.addEventListener('click',()=>setTimeout(save,0));
+    [controls.color,controls.motion,controls.season].forEach(el=>el?.addEventListener('change',save));
+  })();
+  </script>
 </body>
 </html>
