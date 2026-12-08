@@ -1,25 +1,44 @@
-MISE À JOUR V DÉPANNAGE — AJOUT TÉLÉDÉPANNAGE
+V DÉPANNAGE — FICHIERS DE CONNEXION SUPABASE
+============================================
 
-Cette archive est une mise à jour à appliquer par-dessus le site existant.
-Elle ne remplace pas le site complet et ne supprime aucun fichier.
+1) À COPIER DANS LE DÉPÔT GITHUB (à la racine du dépôt, en conservant les dossiers)
 
-FICHIERS FOURNIS
-- index.html : ajout du lien Télédépannage dans le menu.
-- contact.html : ajout du lien Télédépannage dans le menu.
-- teledepannage.html : nouvelle page de présentation et bouton de réservation.
-- css/styles.css : règles CSS ajoutées à la fin, les règles existantes sont conservées.
-- sitemap.xml : ajout de l'URL de la nouvelle page.
+- js/client-config.js
+- supabase/admin-setup.sql
+- supabase/config.toml
+- supabase/functions/admin-otp/index.ts
 
-LIEN SIMPLYBOOK
-Le bouton de réservation est déjà relié à votre page SimplyBook :
-https://vdepannage.simplybook.it/v2/book/
+Si les fichiers supabase/admin-setup.sql, supabase/config.toml et
+supabase/functions/admin-otp/index.ts existent déjà avec le contenu du pack
+administrateur V1, ne les dupliquez pas : conservez-les. Le fichier essentiel
+à ajouter/corriger maintenant est js/client-config.js.
 
-La page Télédépannage est une page dédiée. Il n'est pas nécessaire d'ajouter un calendrier dans « Nos services » ou « Notre engagement ».
+Le fichier client-config.example.js à la racine n'est qu'un modèle non utilisé.
+Ne le renommez pas en client-config.js à la racine. Les pages chargent bien
+js/client-config.js.
 
-MISE EN LIGNE
-1. Décompressez l'archive.
-2. Téléversez les fichiers en conservant les dossiers et chemins indiqués.
-3. Remplacez index.html, contact.html, css/styles.css et sitemap.xml par les versions incluses.
-4. Ajoutez teledepannage.html à la racine du site.
+2) À EXÉCUTER DANS SUPABASE (et NON dans GitHub)
 
-AUCUN changement n'est fait aux tarifs existants, formulaires, espace client, administration, Supabase ou au fonctionnement de réparation actuel.
+- Ouvrir Supabase > SQL Editor > New query.
+- Ouvrir le fichier supabase/admin-setup.sql depuis ce pack.
+- Copier tout son contenu dans SQL Editor et cliquer Run une seule fois.
+
+3) CE QUI DOIT RESTER SECRET — NE JAMAIS METTRE DANS GITHUB
+
+- La clé secrète Supabase / service_role.
+- RESEND_API_KEY.
+- OTP_PEPPER.
+- Le mot de passe administrateur.
+
+La clé sb_publishable_ présente dans js/client-config.js est une clé publique
+prévue pour être utilisée dans le navigateur. Les tables doivent rester
+protégées par les règles RLS fournies dans le SQL.
+
+4) IMPORTANT : L'ADMINISTRATION N'EST PAS ENCORE OPÉRATIONNELLE À CE STADE.
+
+Il faut encore créer/inviter l'utilisateur administrateur dans Supabase Auth,
+configurer les secrets de l'Edge Function admin-otp et déployer cette fonction.
+Le guide complet du pack administrateur V1 contient ces étapes.
+
+Adresse administrateur prévue : vicenzo.mtln@gmail.com
+Project URL : https://zrncmlhizrdmrtmfopqf.supabase.co
