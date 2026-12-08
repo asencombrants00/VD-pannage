@@ -1,31 +1,25 @@
-V DEPANNAGE — RACCORDEMENT SUPABASE DES SAISONS
+MISE À JOUR V DÉPANNAGE — AJOUT TÉLÉDÉPANNAGE
 
-CE QUE CONTIENT CE DOSSIER
-- administration.html : ajoute le choix des 5 saisons dans l'administration.
-- js/season-supabase-config.js : URL et clé publishable du projet.
-- js/season-admin.js : lecture/publication depuis l'administration.
-- js/season-public-sync.js : lecture de la saison publiée pour les visiteurs.
-- supabase/season_setup.sql : création de la table et des règles de sécurité.
+Cette archive est une mise à jour à appliquer par-dessus le site existant.
+Elle ne remplace pas le site complet et ne supprime aucun fichier.
 
-ETAPE 1 — SUPABASE
-1. Ouvrir le projet Supabase.
-2. Ouvrir SQL Editor, créer une requête, copier tout le contenu de supabase/season_setup.sql et cliquer Run.
+FICHIERS FOURNIS
+- index.html : ajout du lien Télédépannage dans le menu.
+- contact.html : ajout du lien Télédépannage dans le menu.
+- teledepannage.html : nouvelle page de présentation et bouton de réservation.
+- css/styles.css : règles CSS ajoutées à la fin, les règles existantes sont conservées.
+- sitemap.xml : ajout de l'URL de la nouvelle page.
 
-ETAPE 2 — HEBERGEMENT
-1. Faire une sauvegarde du site.
-2. Remplacer administration.html par celui du dossier.
-3. Copier les trois fichiers JS du dossier js/ dans le dossier js/ du site. Ne pas supprimer les autres JS.
-4. Sur CHAQUE page publique qui charge decorations-saison.js, ajouter juste avant cette balise :
-   <script src="js/season-public-sync.js"></script>
-   Le fichier de décoration actuel doit déjà être chargé ensuite. Ne pas ajouter ce script à administration, devis-en-ligne, Site Devis ou espace-client.
+LIEN SIMPLYBOOK
+Le bouton de réservation est déjà relié à votre page SimplyBook :
+https://vdepannage.simplybook.it/v2/book/
 
-ETAPE 3 — VERIFICATION
-1. Se connecter à l'administration comme d'habitude.
-2. Choisir une saison puis cliquer Publier la saison.
-3. Actualiser le site public.
+La page Télédépannage est une page dédiée. Il n'est pas nécessaire d'ajouter un calendrier dans « Nos services » ou « Notre engagement ».
 
-IMPORTANT — AUTORISATION ADMINISTRATEUR
-La règle SQL autorise la modification seulement si le compte Supabase authentifié porte le rôle app_metadata.role = admin. Les fichiers js/admin.js et js/client-config.js utilisés par ton hébergement ne faisaient pas partie des fichiers originaux transmis. Je ne peux donc pas vérifier que la connexion actuelle crée bien une session Supabase ni que le rôle admin est présent. Si le bouton affiche une erreur de permission/RLS, il faudra attribuer ce rôle depuis un environnement serveur sécurisé (jamais depuis le navigateur). Ne désactive pas RLS et ne colle jamais de clé sb_secret dans le site.
+MISE EN LIGNE
+1. Décompressez l'archive.
+2. Téléversez les fichiers en conservant les dossiers et chemins indiqués.
+3. Remplacez index.html, contact.html, css/styles.css et sitemap.xml par les versions incluses.
+4. Ajoutez teledepannage.html à la racine du site.
 
-CLE PUBLIQUE
-La clé sb_publishable est incluse dans la configuration du navigateur. C'est normal qu'elle soit visible. Ne jamais utiliser sb_secret.
+AUCUN changement n'est fait aux tarifs existants, formulaires, espace client, administration, Supabase ou au fonctionnement de réparation actuel.
