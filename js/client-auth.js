@@ -34,6 +34,17 @@
   openSignup?.addEventListener('click', () => showMode('signup'));
   openLogin?.addEventListener('click', () => showMode('login'));
 
+  for (const field of document.querySelectorAll('input[type=password]')) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='Afficher';
+    button.setAttribute('aria-controls',field.id);
+    button.onclick=()=>{
+      field.type=field.type==='password'?'text':'password';
+      button.textContent=field.type==='password'?'Afficher':'Masquer';
+    };
+    field.after(button);
+  }
   if (!configured) {
     const blocked = (form) => form?.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -49,6 +60,28 @@
   client = window.supabase.createClient(config.url, config.anonKey);
   showMode('login');
 
+  const recovery=document.querySelector('#recovery');
+  client.auth.onAuthStateChange(event=>{
+    if(event!=='PASSWORD_RECOVERY')return;
+    loginForm.hidden=signupForm.hidden=true;
+    recovery.hidden=false;
+    title.textContent='Nouveau mot de passe';
+    intro.textContent='';
+    showStatus('Choisissez au moins 8 caractères.');
+    document.querySelector('#newpass').focus();
+  });
+  recovery.onsubmit=async event=>{
+    event.preventDefault();
+    const save=recovery.querySelector('.btn');
+    save.disabled=true;
+    showStatus('Enregistrement…');
+    try{
+      const {error}=await client.auth.updateUser({password:document.querySelector('#newpass').value});
+      if(error)throw error;
+      location.replace('client-dashboard.html');
+    }catch{showStatus('Modification impossible. Vérifiez le mot de passe ou demandez un nouveau lien.',true)}
+    finally{save.disabled=false}
+  };
   loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = document.getElementById('client-email').value.trim();
@@ -63,7 +96,7 @@
       if (error) throw error;
       window.location.href = 'client-dashboard.html';
     } catch (error) {
-      showStatus(error?.message || 'Connexion impossible. Vérifiez vos identifiants.', true);
+      showStatus('Connexion impossible. Vérifiez vos identifiants.', true);
       submit.disabled = false;
       submit.innerHTML = 'Se connecter <span aria-hidden="true">→</span>';
     }
@@ -96,11 +129,11 @@
         window.location.href = 'client-dashboard.html';
         return;
       }
-      showStatus('Votre demande de création de compte a été prise en compte. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.');
       signupForm.reset();
       showMode('login');
+      showStatus('Votre demande de création de compte a été prise en compte. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.');
     } catch (error) {
-      showStatus(error?.message || 'La création du compte a échoué. Vérifiez les informations saisies.', true);
+      showStatus('La création du compte a échoué. Vérifiez les informations saisies.', true);
     } finally {
       submit.disabled = false;
       submit.innerHTML = 'Créer mon compte <span aria-hidden="true">→</span>';
@@ -110,12 +143,15 @@
   resetButton?.addEventListener('click', async () => {
     const email = document.getElementById('client-email').value.trim();
     if (!email) return showStatus('Saisissez d’abord votre adresse e-mail pour recevoir un lien de réinitialisation.', true);
+    if(!document.getElementById('client-email').reportValidity())return;
+    resetButton.disabled=true;
+    showStatus('Envoi du lien…');
     try {
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/espace-client.html` });
       if (error) throw error;
       showStatus('Si cette adresse possède un compte, un lien de réinitialisation vient d’être envoyé.');
     } catch (error) {
-      showStatus(error?.message || 'Impossible d’envoyer le lien pour le moment.', true);
-    }
+      showStatus('Impossible d’envoyer le lien pour le moment.', true);
+    }finally{resetButton.disabled=false}
   });
 })();

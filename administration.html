@@ -8,14 +8,11 @@
   <title>Administration | V Dépannage</title>
   <link rel="icon" href="favicon/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin-tools.css">
 </head>
 <body class="vd-admin-page">
   <header class="vd-admin-topbar">
-    <a class="vd-admin-brand" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"><span>Administration</span></a>
+    <a class="vd-admin-brand" href="index.html"><img src="images/logo.webp" alt="V Dépannage"><span>Administration</span></a>
     <a class="vd-admin-back" href="espace-client.html">Retour à l’espace client</a>
   </header>
 
@@ -26,7 +23,7 @@
       <p class="vd-admin-lead">Cette page est réservée au responsable de V Dépannage.</p>
       <div class="vd-admin-notice" id="admin-status" role="status" aria-live="polite">Connexion sécurisée en deux étapes : mot de passe puis code envoyé par e-mail.</div>
 
-      <form id="admin-login-form" class="vd-admin-form">
+      <form onsubmit="return false" method="post" id="admin-login-form" class="vd-admin-form">
         <label for="admin-email">Adresse e-mail</label>
         <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="Votre adresse e-mail" required>
         <label for="admin-password">Mot de passe</label>
@@ -34,7 +31,7 @@
         <button class="vd-admin-primary" type="submit">Continuer <span aria-hidden="true">→</span></button>
       </form>
 
-      <form id="admin-code-form" class="vd-admin-form" hidden>
+      <form onsubmit="return false" method="post" id="admin-code-form" class="vd-admin-form" hidden>
         <label for="admin-code">Code de sécurité reçu par e-mail</label>
         <input id="admin-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="Code à 6 chiffres" required>
         <button class="vd-admin-primary" type="submit">Vérifier le code <span aria-hidden="true">→</span></button>
@@ -58,10 +55,10 @@
   <iframe src="devis-en-ligne.html" title="Création et modification des devis V Dépannage" loading="lazy" style="display:block;width:100%;height:1050px;border:1px solid #30343a;border-radius:10px;background:#fff;"></iframe>
 </section>
 
-      <form id="admin-content-form" class="vd-admin-card">
+      <form onsubmit="return false" method="post" id="admin-content-form" class="vd-admin-card">
         <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Contenu</p><h2>Textes du site</h2></div></div>
         <div class="vd-admin-fields">
-          <div class="vd-admin-field"><label for="cms-welcome">Texte de bienvenue</label><textarea id="cms-welcome" data-content-field="home.welcomeSummary" rows="2"></textarea></div>
+          <div class="vd-admin-field"><label for="cms-welcome">Présentation de l’entreprise</label><textarea id="cms-welcome" data-content-field="home.welcomeSummary" rows="2"></textarea></div>
           <div class="vd-admin-field"><label for="cms-eyebrow">Petite accroche de l’accueil</label><input id="cms-eyebrow" data-content-field="home.heroEyebrow" type="text"></div>
           <div class="vd-admin-field"><label for="cms-title">Titre de l’accueil</label><input id="cms-title" data-content-field="home.heroTitle" type="text"></div>
           <div class="vd-admin-field"><label for="cms-emphasis">Seconde ligne du titre</label><input id="cms-emphasis" data-content-field="home.heroEmphasis" type="text"></div>
@@ -94,9 +91,14 @@
 
       <section class="vd-admin-card">
         <div class="vd-admin-card-head"><div><p class="vd-admin-kicker">Photos</p><h2>Galerie de réalisations</h2><p class="vd-admin-card-intro">Ajoutez des photos de réparations ou d’appareils. Elles apparaîtront dans la galerie de l’accueil si celle-ci est activée.</p></div></div>
-        <form id="admin-gallery-form" class="vd-admin-fields vd-admin-gallery-form">
+        <form onsubmit="return false" method="post" id="admin-gallery-form" class="vd-admin-fields vd-admin-gallery-form">
           <div class="vd-admin-field"><label for="gallery-file">Photo</label><input id="gallery-file" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG ou WEBP · 8 Mo maximum.</small></div>
-          <div class="vd-admin-field"><label for="gallery-caption">Légende (facultative)</label><input id="gallery-caption" type="text" maxlength="120" placeholder="Ex. Remplacement d’une pompe de vidange"></div>
+          <div class="vd-admin-field"><label for="gallery-caption">Titre de la réalisation</label><input id="gallery-caption" required type="text" maxlength="120" placeholder="Ex. Remplacement d’une pompe de vidange"></div>
+<div class="vd-admin-field"><label for="photo0">Appareil</label><input id="photo0" data-detail maxlength="150"></div>
+<div class="vd-admin-field"><label for="photo1">Problème identifié</label><input id="photo1" data-detail maxlength="150"></div>
+<div class="vd-admin-field"><label for="photo2">Intervention</label><input id="photo2" data-detail maxlength="150"></div>
+<div class="vd-admin-field"><label for="photo3">Résultat observé</label><input id="photo3" data-detail maxlength="150"></div>
+<div class="vd-admin-field"><label for="photo4">Étape (avant ou après, si pertinent)</label><input id="photo4" data-detail maxlength="150"></div>
           <div class="vd-admin-field vd-admin-field-wide"><label for="gallery-alt">Description de la photo (accessibilité)</label><input id="gallery-alt" type="text" maxlength="180" placeholder="Décrivez simplement ce qui apparaît sur la photo" required></div>
           <div class="vd-admin-actions vd-admin-field-wide"><button class="vd-admin-primary" type="submit">Ajouter à la galerie</button></div>
         </form>

@@ -1,10 +1,21 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090909"><title>Mon suivi | V Dépannage</title>
-<link rel="icon" href="favicon/favicon.ico" sizes="any"><link rel="stylesheet" href="css/styles.css">
+<title>Suivi client | V Dépannage</title><meta name="description" content="Espace personnel V Dépannage.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Suivi client | V Dépannage"><meta property="og:description" content="Espace personnel V Dépannage.">
+<meta property="og:url" content="https://vdepannage.fr/client-dashboard.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://vdepannage.fr/images/logo-vd.png">
+<link rel="icon" href="favicon/favicon.ico"><link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js")</script><script defer src="js/site-refresh.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/client-config.js"></script>
+<script defer src="js/client-dashboard.js"></script>
 </head><body>
-<header class="site-header"><div class="header-inner"><a class="header-logo" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"></a><span class="dashboard-title">Mon espace client</span><button class="btn btn-outline dashboard-signout" id="client-signout" type="button">Se déconnecter</button></div></header>
-<main class="client-page"><section class="client-panel dashboard-panel"><p class="eyebrow"><span></span> Espace client</p><h1>Votre suivi <em>V Dépannage.</em></h1><p class="client-intro" id="client-welcome">Chargement de votre espace…</p><div id="client-dashboard-status" class="client-status" role="status" aria-live="polite">Chargement de vos informations…</div><div id="client-records" class="client-records"></div><a class="client-back" href="index.html">← Retour au site</a></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/client-config.js"></script><script src="js/client-dashboard.js"></script>
-</body></html>
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header><div class="wrap bar"><a class="brand" href="./"><img width="180" height="60" src="images/logo.webp" alt="V Dépannage"></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="./">Accueil</a><a href="services.html">Nos services</a><a href="./#tarifs">Tarifs</a><a href="./#avis">Avis clients</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a><a href="espace-client.html">Espace client</a></nav><a class="phone" href="tel:+33784730525">07 84 73 05 25</a><a class="btn" href="contact.html#demande">Diagnostic ↗</a></div></header>
+<main class="wrap" id="contenu">
+<div class="account"><section class="client-panel dashboard-panel"><p class="eyebrow"><span></span> Espace client</p><h1>Votre suivi <em>V Dépannage.</em></h1><p class="client-intro" id="client-welcome">Chargement de votre espace…</p><div id="client-dashboard-status" class="client-status" role="status" aria-live="polite">Chargement de vos informations…</div><div id="client-records" class="client-records"></div><a class="client-back" href="./">← Retour au site</a></section></div><button id="client-signout" class="btn">Se déconnecter</button>
+</main><footer><div class="wrap grid"><div><a class="brand" href="./"><img width="180" height="60" src="images/logo.webp" alt="V Dépannage"></a><p>Réparation électroménager à domicile et en atelier à Saint-Maurice-l’Exil et alentours.</p><a class="phone" href="tel:+33784730525">07 84 73 05 25</a><a href="mailto:v.depannage@protonmail.com">v.depannage@protonmail.com</a></div>
+<div><strong>Navigation</strong><a href="./">Accueil</a><a href="services.html">Nos services</a><a href="./#tarifs">Tarifs</a><a href="./#avis">Avis clients</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a><a href="espace-client.html">Espace client</a></div><div><strong>Informations</strong><a href="informations.html#legal">Mentions légales</a><a href="informations.html#donnees">Politique de confidentialité</a><a href="informations.html#conditions">Conditions commerciales</a><a href="./#faq">Questions fréquentes</a><a href="./#zone">Zone d’intervention</a><a href="teledepannage.html">Télédépannage</a></div></div></footer></body></html>

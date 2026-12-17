@@ -19,3 +19,9 @@ body.vd-admin-page{margin:0;min-height:100vh;background:radial-gradient(ellipse 
 .admin-entry-link{display:inline-block;margin:10px auto 0;padding:7px 12px;border:1px solid rgba(255,105,0,.45);border-radius:5px;color:#c9c9c9;font-size:.62rem;font-weight:700;text-decoration:none;transition:color .18s,border-color .18s,background .18s}.admin-entry-link:hover{color:#fff;border-color:var(--vd-orange);background:rgba(255,105,0,.1)}
 @media(max-width:700px){.vd-admin-shell{margin:24px auto 45px}.vd-admin-auth{padding:24px 20px;margin:4vh auto}.vd-admin-dashboard-head{align-items:flex-start;flex-direction:column}.vd-admin-fields{grid-template-columns:1fr}.vd-admin-field-wide{grid-column:auto}.vd-admin-card{padding:19px}.vd-admin-topbar{padding:10px 15px}.vd-admin-brand img{width:105px}.vd-admin-brand{gap:9px;font-size:.72rem}.vd-admin-brand span{padding-left:9px}.vd-admin-back{font-size:.67rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body.vd-admin-page{background:#090909;--vd-line:#454545;--vd-panel:#171717;--vd-card:#222;--vd-orange:#ff751f;overflow-wrap:anywhere}
+.vd-admin-page :is(input,textarea,select,button){font-size:16px;max-width:100%;min-height:44px}
+.vd-admin-page :focus-visible{outline:3px solid #ffc68b;outline-offset:3px}
+.vd-admin-page :is(h1,h2,h3){text-transform:none;letter-spacing:-.02em;color:white}
+.vd-admin-gallery-item-body p{white-space:pre-line}
+@media(max-width:600px){.vd-admin-topbar{flex-wrap:wrap}.vd-admin-page *{min-width:0}}

@@ -202,7 +202,8 @@
     const { error: insertError } = await client.from('vd_gallery_items').insert({
       image_path: imagePath,
       image_url: publicUrl.publicUrl,
-      caption: caption || null,
+      caption: [caption,...Array.from(galleryForm.querySelectorAll('[data-detail]'))
+        .filter(f=>f.value.trim()).map(f=>f.labels[0].textContent+' — '+f.value.trim())].join('\n'),
       alt_text: altText,
       is_published: true
     });

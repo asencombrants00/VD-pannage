@@ -1,31 +1,30 @@
 <!doctype html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090909">
-<title>Espace client | V Dépannage</title>
-<link rel="icon" href="favicon/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Connexion à votre espace | V Dépannage</title><meta name="description" content="Espace personnel V Dépannage.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Connexion à votre espace | V Dépannage"><meta property="og:description" content="Espace personnel V Dépannage.">
+<meta property="og:url" content="https://vdepannage.fr/espace-client.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://vdepannage.fr/images/logo-vd.png">
+<link rel="icon" href="favicon/favicon.ico"><link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
 <link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/admin-tools.css">
-</head>
-<body class="client-auth-page">
-<div class="announcement"><span class="announcement-dot"></span> Votre espace personnel V Dépannage</div>
-<header class="site-header"><div class="header-inner">
-  <a class="header-logo" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"></a>
-  <a class="client-home-link" href="index.html">Retour au site</a>
-  <a class="header-call" href="tel:+33784730525">07 84 73 05 25</a>
-</div></header>
-<main class="client-page">
+<script>document.documentElement.classList.add("js")</script><script defer src="js/site-refresh.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/client-config.js"></script>
+<script defer src="js/client-auth.js"></script>
+</head><body>
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header><div class="wrap bar"><a class="brand" href="./"><img width="180" height="60" src="images/logo.webp" alt="V Dépannage"></a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="./">Accueil</a><a href="services.html">Nos services</a><a href="./#tarifs">Tarifs</a><a href="./#avis">Avis clients</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a><a href="espace-client.html">Espace client</a></nav><a class="phone" href="tel:+33784730525">07 84 73 05 25</a><a class="btn" href="contact.html#demande">Diagnostic ↗</a></div></header>
+<main class="wrap" id="contenu">
+<div class="account">
   <section class="client-panel">
-    <img src="images/logo-vd.png" alt="V Dépannage" class="client-logo">
+
     <p class="eyebrow"><span></span> Espace client</p>
     <h1 id="client-title">Connectez-vous à votre <em>espace.</em></h1>
     <p class="client-intro" id="client-intro">Retrouvez les informations liées à vos demandes et à vos interventions.</p>
     <div class="client-status" id="client-status" role="status" aria-live="polite">La connexion sécurisée sera disponible après activation de l’espace client.</div>
 
-    <form id="client-login-form" class="client-login-form" novalidate>
+    <form onsubmit="return false" id="client-login-form" class="client-login-form" method="post">
       <div class="form-field"><label for="client-email">Adresse e-mail</label><input id="client-email" name="email" type="email" autocomplete="username" placeholder="vous@exemple.fr" required></div>
       <div class="form-field"><label for="client-password">Mot de passe</label><input id="client-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required></div>
       <button class="btn btn-full" type="submit">Se connecter <span aria-hidden="true">→</span></button>
@@ -33,7 +32,7 @@
       <p class="client-switch">Vous n’avez pas encore de compte ? <button type="button" id="client-open-signup">S’inscrire</button></p>
     </form>
 
-    <form id="client-signup-form" class="client-login-form" novalidate hidden>
+    <form onsubmit="return false" id="client-signup-form" class="client-login-form" method="post" hidden>
       <div class="form-field"><label for="signup-name">Nom et prénom</label><input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Votre nom et prénom" required></div>
       <div class="form-field"><label for="signup-email">Adresse e-mail</label><input id="signup-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
       <div class="form-field"><label for="signup-password">Créer un mot de passe</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required></div>
@@ -43,15 +42,8 @@
     </form>
 
     <p class="client-help">Besoin d’aide ? <a href="tel:+33784730525">07 84 73 05 25</a> · <a href="contact.html">Nous contacter</a></p>
-    <a class="admin-entry-link" href="administration.html">Connexion admin</a>
-  </section>
-</main>
-<footer class="site-footer"><div class="footer-inner">
-  <a class="footer-logo" href="index.html"><img src="images/logo-vd.png" alt="V Dépannage"></a>
-  <p>V Dépannage · Saint-Maurice-l’Exil et alentours</p>
-  <small>© <span data-current-year></span> V Dépannage — Tous droits réservés.</small>
-</div></footer>
-<script src="js/site-refresh.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/client-config.js"></script><script src="js/client-auth.js"></script>
-</body></html>
+
+  <form onsubmit="return false" method="post" id="recovery" hidden><label for="newpass">Nouveau mot de passe</label><input id="newpass" type="password" minlength="8" autocomplete="new-password" required><button class="btn">Enregistrer le mot de passe</button></form></section>
+</div>
+</main><footer><div class="wrap grid"><div><a class="brand" href="./"><img width="180" height="60" src="images/logo.webp" alt="V Dépannage"></a><p>Réparation électroménager à domicile et en atelier à Saint-Maurice-l’Exil et alentours.</p><a class="phone" href="tel:+33784730525">07 84 73 05 25</a><a href="mailto:v.depannage@protonmail.com">v.depannage@protonmail.com</a></div>
+<div><strong>Navigation</strong><a href="./">Accueil</a><a href="services.html">Nos services</a><a href="./#tarifs">Tarifs</a><a href="./#avis">Avis clients</a><a href="engagement.html">Notre engagement</a><a href="contact.html">Contact</a><a href="espace-client.html">Espace client</a></div><div><strong>Informations</strong><a href="informations.html#legal">Mentions légales</a><a href="informations.html#donnees">Politique de confidentialité</a><a href="informations.html#conditions">Conditions commerciales</a><a href="./#faq">Questions fréquentes</a><a href="./#zone">Zone d’intervention</a><a href="teledepannage.html">Télédépannage</a></div></div></footer></body></html>

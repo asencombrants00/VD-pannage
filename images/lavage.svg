@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510">
+<defs>
+<linearGradient id="face" x2=".95" y2=".38"><stop stop-color="#fff"/><stop offset=".42" stop-color="#d8d8d8"/><stop offset="1" stop-color="#929292"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#686868"/><stop offset=".6" stop-color="#363636"/><stop offset="1" stop-color="#191919"/></linearGradient>
+<linearGradient id="metal" x2=".35" y2="1"><stop stop-color="#aaa"/><stop offset=".22" stop-color="#323232"/><stop offset=".4"/><stop offset=".73" stop-color="#252525"/><stop offset=".9" stop-color="#707070"/><stop offset="1"/></linearGradient>
+<linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#777"/><stop offset=".45" stop-color="#222"/><stop offset=".47" stop-color="#111"/><stop offset="1" stop-color="#494949"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" opacity=".14"/></pattern>
+<pattern id="holes" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#060606"/></pattern>
+<path id="rib" d="M0 0v220q0 12 9 12t9-12V0q0-12-9-12T0 0" fill="#111" fill-opacity=".29" stroke="#888" stroke-opacity=".4"/>
+</defs>
+<rect width="580" height="510" fill="url(#grid)"/>
+<path fill="#ff6900" d="M245 42H553L350 468H42Z"/>
+<path d="M218 42 15 468M570 42 367 468" fill="none" stroke="#ff6900" stroke-width="2"/>
+<ellipse cx="288" cy="454" rx="211" ry="25" opacity=".6"/>
+<path d="M165 101 291 46 505 76 379 133Z" fill="url(#face)"/>
+<path d="M379 133 505 76V395L379 452Z" fill="url(#side)"/>
+<g transform="matrix(1 -.45 0 1 401 165)"><use href="#rib"/><use href="#rib" x="30"/><use href="#rib" x="60"/></g>
+<g transform="matrix(1 .15 0 1 165 101)">
+<rect width="214" height="319" rx="3" fill="url(#face)"/>
+<path stroke="#555" fill="none" d="M0 10H214M0 60H214M0 280H214M6 17H69V48H6Z"/>
+<path d="M13 21H62L56 29H18Z" fill="url(#metal)"/>
+<circle cx="101" cy="34" r="19" fill="url(#metal)"/><circle cx="98" cy="35" r="17" fill="url(#face)"/><path stroke="#111" d="M98 19V26"/>
+<rect x="132" y="17" width="76" height="34" rx="3" fill="#161616"/>
+<text x="146" y="39" font-family="monospace" font-size="16" fill="#ff8833">0:45</text>
+<circle cx="196" cy="34" r="4" stroke="#ff6900" fill="none"/>
+<circle cx="184" cy="299" r="15" stroke="#777" fill="none"/>
+<g transform="translate(107 171)">
+<circle r="94" fill="url(#metal)" stroke="#eee" stroke-width="2"/>
+<circle r="78" fill="url(#glass)" stroke="#090909" stroke-width="10"/>
+<circle r="69" fill="url(#holes)"/><circle cx="18" cy="-7" r="49" fill="url(#metal)" stroke="#aaa"/>
+<circle r="87" fill="none" stroke="#ff741e" stroke-dasharray="4 5" stroke-width="2"/>
+</g></g>
+<g transform="matrix(.78 .14 0 1 120 316)">
+<circle cx="10" cy="-5" r="96" fill="url(#metal)" stroke="#aaa"/>
+<circle r="96" fill="url(#glass)" stroke="#eee" stroke-width="2"/>
+<circle r="81" fill="none" stroke="url(#metal)" stroke-width="23"/>
+<circle r="68" fill="none" stroke="#888" stroke-width="2"/>
+<path d="M-50 14Q-58-53 20-54" fill="none" stroke="white" opacity=".4" stroke-width="4"/>
+</g>
+<g fill="none" stroke="white"><path d="M45 180H112L185 218M322 294 431 241H557"/><circle cx="185" cy="218" r="5"/><circle cx="322" cy="294" r="5"/></g>
+<g fill="#fff" font-family="monospace" font-size="14" letter-spacing="2"><text x="46" y="171">JOINT</text><text x="476" y="232">TAMBOUR</text></g>
+</svg>
