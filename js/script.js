@@ -128,6 +128,11 @@ category.value=Object.keys(devices).find(key=>devices[key].includes(nameParam))|
 if(params.has('zone'))category.selectedIndex=1;
 change();
 if(nameParam)appliance.value=nameParam;
+const symptom=params.get('panne');
+if(['Ne démarre plus', 'Fuite d’eau', 'Bruit inhabituel', 'Problème de vidange', 'Ne chauffe plus', 'Ne refroidit plus', 'Code d’erreur', 'Autre panne'].includes(symptom)&&symptom!=='Autre panne'){
+  const problem=document.getElementById('problem');
+  if(!problem.value)problem.value=symptom;
+}
 if(params.has('zone'))address.focus();
 summary();send.disabled=false;
 })();
