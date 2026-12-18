@@ -94,10 +94,45 @@
     return next;
   };
 
+  let revision = null;
+  let writing = false;
+
+  // Toute modification conserve les autres champs et vérifie la version chargée.
+  async function commitContent(next) {
+    if (!revision) throw new Error('Contenu indisponible. Rechargez la page.');
+    if (writing) throw new Error('Enregistrement en cours. Patientez avant de réessayer.');
+    writing = true;
+    try {
+      const updated_at = new Date(Math.max(Date.now(), Date.parse(revision) + 1)).toISOString();
+      const { data, error } = await client.from('vd_site_content')
+        .update({ content: next, updated_at })
+        .eq('id', 'main').eq('updated_at', revision)
+        .select('content,updated_at').maybeSingle();
+      if (error) throw new Error('Publication non confirmée. Vérifiez la connexion et votre session administrateur.');
+      if (!data?.updated_at || !data.content) throw new Error('Session expirée ou site modifié depuis un autre onglet. Rechargez la page.');
+      revision = data.updated_at;
+      content = data.content;
+    } finally {
+      writing = false;
+    }
+  }
+
+  async function publishBanner(banner) {
+    const next = { ...content, settings: { ...content.settings, banner } };
+    await commitContent(next);
+    if (content.settings?.banner !== banner) throw new Error('Bannière non confirmée. Rechargez la page.');
+  }
+
   const loadContent = async () => {
-    const { data, error } = await client.from('vd_site_content').select('content').eq('id', 'main').maybeSingle();
-    if (error) throw error;
-    fillForm(data?.content || {});
+    revision = null;
+    const { data, error } = await client.from('vd_site_content').select('content,updated_at').eq('id', 'main').maybeSingle();
+    if (error || !data?.updated_at || !data.content) {
+      window.VDBanners?.unavailable();
+      throw error || new Error('Contenu du site indisponible.');
+    }
+    revision = data.updated_at;
+    fillForm(data.content);
+    window.VDBanners?.load(data.content.settings, publishBanner);
   };
 
   const safeText = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({
@@ -167,15 +202,8 @@
 
   const saveContent = async (event) => {
     event?.preventDefault();
-    const next = collectForm();
-    const { error } = await client.from('vd_site_content').upsert({
-      id: 'main',
-      content: next,
-      updated_at: new Date().toISOString()
-    }, { onConflict: 'id' });
-    if (error) throw error;
-    content = next;
-    setStatus(dashboardStatus, 'Les textes ont été enregistrés. Actualisez le site pour voir les changements.', 'success');
+    await commitContent(collectForm());
+    setStatus(dashboardStatus, 'Modifications enregistrées.', 'success');
   };
 
   const saveSettings = async () => saveContent();

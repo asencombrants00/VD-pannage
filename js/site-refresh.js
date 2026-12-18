@@ -42,7 +42,7 @@ function motion(stopped){
   if(!pause)return;
   pause.title=stopped?'Relancer les animations':'Suspendre les animations';
   pause.setAttribute('aria-label',pause.title);
-  pause.textContent=stopped?'▶':'Ⅱ';
+  pause.textContent=stopped?'Relancer les animations':'Pause animations';
 }
 try{motion(localStorage.getItem('vd-motion-paused')==='1')}catch{}
 if(pause)pause.onclick=()=>{
@@ -111,3 +111,5 @@ document.addEventListener('click',e=>{
   if(link&&link.hash&&link.href===location.href)showAnchor();
 });
 showAnchor();
+
+document.querySelector('#foot-year').textContent=new Date().getFullYear();
